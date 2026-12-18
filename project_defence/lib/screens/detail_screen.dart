@@ -14,6 +14,35 @@ class DetailScreen extends StatelessWidget {
     return Scaffold(
       appBar:
           AppBar(title: const Text('О товаре'), actions: const [CartButton()]),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(18, 6, 18, 12),
+        child: Center(
+          heightFactor: 1,
+          child: SizedBox(
+            width: 624,
+            child: FilledButton.icon(
+              onPressed: () async {
+                try {
+                  await context.read<ShopStore>().changeQuantity(product, 1);
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Добавлено в корзину')),
+                  );
+                } catch (_) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                        content:
+                            Text('Не удалось сохранить корзину на устройстве')),
+                  );
+                }
+              },
+              icon: const Icon(Icons.add_shopping_cart),
+              label: const Text('В корзину'),
+            ),
+          ),
+        ),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 660),
@@ -35,27 +64,6 @@ class DetailScreen extends StatelessWidget {
                       ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 14),
               Text(product.description),
-              const SizedBox(height: 18),
-              FilledButton.icon(
-                onPressed: () async {
-                  try {
-                    await context.read<ShopStore>().changeQuantity(product, 1);
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Добавлено в корзину')),
-                    );
-                  } catch (_) {
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text(
-                              'Не удалось сохранить корзину на устройстве')),
-                    );
-                  }
-                },
-                icon: const Icon(Icons.add_shopping_cart),
-                label: const Text('В корзину'),
-              ),
             ],
           ),
         ),
