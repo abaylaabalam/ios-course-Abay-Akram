@@ -3,8 +3,6 @@ import 'package:provider/provider.dart';
 import '../models/product.dart';
 import '../providers/shop_store.dart';
 import '../widgets/cart_button.dart';
-import '../widgets/campaign_strip.dart';
-import '../widgets/drop_cover.dart';
 import '../widgets/product_photo.dart';
 import '../widgets/whatsapp_button.dart';
 
@@ -33,7 +31,7 @@ class DetailScreen extends StatelessWidget {
         label: const Text('Себетке қосу'),
         style: FilledButton.styleFrom(
             minimumSize: const Size(180, 45),
-            backgroundColor: campaignOrange,
+            backgroundColor: const Color(0xFFFF5129),
             foregroundColor: Colors.black),
       );
 
@@ -46,7 +44,7 @@ class DetailScreen extends StatelessWidget {
         children: [
           Text(product.title,
               style: TextStyle(
-                  fontFamily: displayFace,
+                  fontFamily: 'MedeoDisplay',
                   fontSize: wide ? 36 : 24,
                   fontWeight: FontWeight.w900)),
           const SizedBox(height: 12),
@@ -61,12 +59,6 @@ class DetailScreen extends StatelessWidget {
           if (wide) ...[const SizedBox(height: 17), buy(context)],
           const SizedBox(height: 20),
           Text(product.description),
-          if (product.priceOnRequest) ...[
-            const SizedBox(height: 12),
-            Text(product.kind == 'stickers'
-                ? 'Бағасын WhatsApp арқылы біле аласың.'
-                : 'Бағасы мен өлшемін WhatsApp арқылы біле аласың.'),
-          ],
         ],
       );
       return Scaffold(

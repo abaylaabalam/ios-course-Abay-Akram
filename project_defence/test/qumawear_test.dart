@@ -89,17 +89,9 @@ void main() {
       expect(find.text('Қайта көру'), findsOneWidget);
       await tester.tap(find.text('Қайта көру'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Топтаманы көру'));
-      await tester.pumpAndSettle();
-      final details = find.text('Сатып алу');
-      if (details.evaluate().isEmpty ||
-          !details.hitTestable().evaluate().isNotEmpty) {
-        await tester.drag(find.byType(CustomScrollView), const Offset(0, -275));
-        await tester.pumpAndSettle();
-      }
+      expect(find.text('Топтаманы көру'), findsNothing);
+      expect(find.byIcon(Icons.menu), findsNothing);
       expect(find.text('City Shirt'), findsOneWidget);
-      await tester.ensureVisible(details);
-      await tester.pumpAndSettle();
       final photo = find.byType(ProductPhoto).first;
       await tester.ensureVisible(photo);
       await tester.pumpAndSettle();
@@ -117,7 +109,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Себет (2)'), findsOneWidget);
       expect(find.text('WhatsApp арқылы тапсырыс беру'), findsOneWidget);
-      expect(find.textContaining('City Shirt × 2'), findsOneWidget);
+      expect(find.byTooltip('Тапсырыс тізімін көшіру'), findsOneWidget);
+      final checkout = tester.widget<WhatsAppButton>(
+          find.widgetWithText(WhatsAppButton, 'WhatsApp арқылы тапсырыс беру'));
+      expect(checkout.message, contains('City Shirt × 2'));
       expect(tester.takeException(), isNull);
     });
   }

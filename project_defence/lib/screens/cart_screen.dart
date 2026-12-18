@@ -16,7 +16,28 @@ class CartScreen extends StatelessWidget {
       for (final item in store.cart) '${item.product.title} × ${item.quantity}',
     ].join('\n');
     return Scaffold(
-      appBar: AppBar(title: Text('Себет (${store.count})')),
+      appBar: AppBar(
+        title: Text('Себет (${store.count})'),
+        actions: [
+          if (store.cart.isNotEmpty)
+            IconButton(
+              tooltip: 'Тапсырыс тізімін көшіру',
+              onPressed: () => copyQumaText(context, orderText,
+                  success: 'Тапсырыс тізімі көшірілді.'),
+              icon: const Icon(Icons.copy_outlined),
+            ),
+        ],
+      ),
+      bottomNavigationBar: store.cart.isEmpty
+          ? null
+          : SafeArea(
+              minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: WhatsAppButton(
+                filled: true,
+                label: 'WhatsApp арқылы тапсырыс беру',
+                message: orderText,
+              ),
+            ),
       body: store.cart.isEmpty
           ? const Center(child: Text('Себетің әзірге бос'))
           : Center(
@@ -88,20 +109,6 @@ class CartScreen extends StatelessWidget {
                         'Барлығы: ${priceLabel(store.total, currency: store.cart.first.product.currency)}',
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
-                    const SizedBox(height: 12),
-                    SelectableText(orderText),
-                    const SizedBox(height: 8),
-                    OutlinedButton(
-                      onPressed: () => copyQumaText(context, orderText,
-                          success: 'Көшірілді. Енді WhatsApp-қа қоюға болады.'),
-                      child: const Text('Тапсырыс тізімін көшіру'),
-                    ),
-                    const SizedBox(height: 8),
-                    WhatsAppButton(
-                      filled: true,
-                      label: 'WhatsApp арқылы тапсырыс беру',
-                      message: orderText,
-                    ),
                   ],
                 ),
               ),
