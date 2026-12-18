@@ -15,7 +15,7 @@ Captured from Flutter at 390 × 844 logical pixels.
 </tr>
 </table>
 
-The original print photo appears first. The second angle, when reconstructed, is labeled as a mockup. T-shirts cost 14,990 KZT, and the stickers cost 1,500 KZT. The cart copy icon copies order text only. The separate WhatsApp button opens a pre-filled chat or provides the link and order text to copy.
+The original print photo appears first. The second angle, when reconstructed, is labeled as a mockup. T-shirts cost 14,990 KZT, and the stickers cost 1,500 KZT. The cart copy icon copies order text only. The WhatsApp button opens a pre-filled chat directly. If the browser blocks the chat, copy the order text using the cart icon.
 
 ## Run locally
 

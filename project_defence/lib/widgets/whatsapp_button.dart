@@ -45,81 +45,36 @@ class WhatsAppButton extends StatelessWidget {
   final String? label;
   final bool compact;
 
-  Future<void> open(BuildContext context) async {
-    final uri = qumaWhatsApp(text: message);
-    if (!kIsWeb) {
-      try {
-        if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
-      } catch (_) {
-        // Keep the order available even without an external app.
-      }
-    }
-    if (!context.mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: const Text('WhatsApp'),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SelectableText('+7 707 623 57 33'),
-              if (message != null) ...[
-                const SizedBox(height: 12),
-                SelectableText(message!),
-              ],
-              const SizedBox(height: 12),
-              Link(
-                uri: uri,
-                target: LinkTarget.blank,
-                builder: (context, followLink) => FilledButton(
-                  onPressed: followLink,
-                  child: const Text('WhatsApp ашу'),
-                ),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () => copyQumaText(dialog, message ?? uri.toString(),
-                    success: message == null
-                        ? 'Сілтеме көшірілді.'
-                        : 'Тапсырыс тізімі көшірілді.'),
-                child: Text(message == null
-                    ? 'Сілтемені көшіру'
-                    : 'Тапсырыс тізімін көшіру'),
-              ),
-              TextButton(
-                onPressed: () => copyQumaText(dialog, uri.toString(),
-                    success: 'Сілтеме көшірілді.'),
-                child: const Text('Чат сілтемесін көшіру'),
-              ),
-              const Text(
-                'Браузер чат ашуға рұқсат бермесе, сілтемені көшіріп аш.',
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog),
-            child: const Text('Жабу'),
-          ),
-        ],
-      ),
-    );
+  Widget orderButton(Widget text, VoidCallback? onPressed) {
+    if (compact) return TextButton(onPressed: onPressed, child: text);
+    if (filled) return FilledButton(onPressed: onPressed, child: text);
+    return OutlinedButton(onPressed: onPressed, child: text);
   }
 
   @override
   Widget build(BuildContext context) {
-    final text =
-        Text(label ?? (message == null ? 'WhatsApp-қа жазу' : 'Тапсырыс беру'));
-    if (compact) {
-      return TextButton(onPressed: () => open(context), child: text);
+    final uri = qumaWhatsApp(text: message);
+    final text = Text(label ?? 'WhatsApp ашу');
+    if (kIsWeb) {
+      return Link(
+        uri: uri,
+        target: LinkTarget.blank,
+        builder: (_, followLink) => orderButton(text, followLink),
+      );
     }
-    if (filled) {
-      return FilledButton(onPressed: () => open(context), child: text);
-    }
-    return OutlinedButton(onPressed: () => open(context), child: text);
+    return orderButton(text, () async {
+      try {
+        if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
+      } catch (_) {
+        // The copy button in the cart still works without WhatsApp.
+      }
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('WhatsApp ашылмады. Себеттен тапсырысты көшіріп ал.'),
+        ),
+      );
+    });
   }
 }
 
