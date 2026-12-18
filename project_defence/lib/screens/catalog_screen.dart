@@ -7,6 +7,7 @@ import '../widgets/cart_button.dart';
 import '../widgets/product_photo.dart';
 import '../widgets/drop_cover.dart';
 import 'detail_screen.dart';
+import 'archive_screen.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key, required this.api});
@@ -18,6 +19,7 @@ class CatalogScreen extends StatefulWidget {
 
 class _CatalogScreenState extends State<CatalogScreen> {
   late Future<List<Product>> products;
+  final catalogKey = GlobalKey();
 
   @override
   void initState() {
@@ -50,6 +52,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
             onPressed: () => context.read<ShopStore>().setDarkMode(!dark),
             icon: Icon(
                 dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+          ),
+          IconButton(
+            tooltip: 'Архив',
+            icon: const Icon(Icons.photo_library_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ArchiveScreen()),
+            ),
           ),
           const CartButton(),
           const SizedBox(width: 8),
@@ -86,14 +95,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
             child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
-                const SliverPadding(
-                  padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  sliver: SliverToBoxAdapter(child: DropCover()),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: DropCover(openCatalog: () {
+                      final target = catalogKey.currentContext;
+                      if (target != null) {
+                        Scrollable.ensureVisible(target,
+                            duration: const Duration(milliseconds: 280));
+                      }
+                    }),
+                  ),
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
                   sliver: SliverToBoxAdapter(
                     child: Row(
+                      key: catalogKey,
                       children: [
                         const Expanded(
                           child: Text('Коллекция',
@@ -201,7 +219,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       children: [
                         Divider(),
                         SizedBox(height: 7),
-                        Text('QUMAWEAR   /   DROP AUGUSTOS',
+                        Text('QUMAWEAR   /   86 · 11 · 22',
                             style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,

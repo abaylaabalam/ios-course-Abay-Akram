@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/cart_item.dart';
 import '../models/product.dart';
-import '../services/catalog_api.dart';
 
 class ShopStore extends ChangeNotifier {
   ShopStore(this.prefs) : darkMode = prefs.getBool('darkMode') ?? false {
@@ -20,7 +19,7 @@ class ShopStore extends ChangeNotifier {
     }
   }
 
-  static String get cartKey => CatalogApi.isDemo ? 'cart' : 'brandCart';
+  static const cartKey = 'brandCart';
   final SharedPreferences prefs;
   bool darkMode;
   final List<CartItem> _cart = [];

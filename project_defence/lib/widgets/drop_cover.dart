@@ -1,122 +1,111 @@
 import 'package:flutter/material.dart';
-import '../services/catalog_api.dart';
 
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/brand/logo.png',
-      height: 29,
-      width: 142,
-      fit: BoxFit.contain,
-      alignment: Alignment.centerLeft,
-      semanticLabel: 'Qumawear',
-      color: Theme.of(context).colorScheme.onSurface,
-      errorBuilder: (_, error, stack) => const Text(
-        'QUMAWEAR',
-        style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.2),
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ClipOval(
+          child: Image.asset('assets/brand/logo.jpg',
+              height: 33,
+              width: 33,
+              fit: BoxFit.cover,
+              semanticLabel: 'Qumawear'),
+        ),
+        const SizedBox(width: 9),
+        const Flexible(
+          child: Text('QUMAWEAR',
+              overflow: TextOverflow.ellipsis,
+              style:
+                  TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+        ),
+      ],
     );
   }
 }
 
 class DropCover extends StatelessWidget {
-  const DropCover({super.key});
+  const DropCover({super.key, required this.openCatalog});
+  final VoidCallback openCatalog;
 
   @override
   Widget build(BuildContext context) {
-    const light = Color(0xFFF5EFE3);
-    const dark = Color(0xFF20201D);
-    const accent = Color(0xFFECA36F);
+    const cream = Color(0xFFF5E9C9);
+    const dark = Color(0xFF151414);
     return LayoutBuilder(
       builder: (context, box) {
         final wide = box.maxWidth > 620;
-        final headline = wide ? 68.0 : 42.0;
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: ColoredBox(
-            color: dark,
-            child: Stack(
-              children: [
-                const Positioned.fill(
-                  child: CustomPaint(painter: _PrintGrid()),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(wide ? 34 : 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'QUMAWEAR  /  ALMATY, KZ',
-                        style: TextStyle(
-                          color: accent,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 2,
-                          fontSize: 10,
-                        ),
-                      ),
-                      const SizedBox(height: 28),
-                      Text(
-                        'DROP\nAUGUSTOS',
-                        style: TextStyle(
-                          color: light,
-                          fontWeight: FontWeight.w900,
-                          fontSize: headline,
-                          height: .91,
-                          letterSpacing: -1.6,
-                        ),
-                      ),
-                      const SizedBox(height: 21),
-                      const Text(
-                        'Өз тарихы бар киім.',
-                        style: TextStyle(color: light, fontSize: 14),
-                      ),
-                      if (CatalogApi.isDemo) ...[
-                        const SizedBox(height: 12),
-                        const Text('Предпросмотр · демо-товары',
-                            style: TextStyle(
-                                color: Color(0xFFC0B7A8), fontSize: 11)),
-                      ],
-                    ],
+        final photos = Row(
+          children: [
+            for (final file in ['jeltoqsan', 'janaozen', 'qantar'])
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(3),
+                    child: Image.asset('assets/brand/$file.jpg'),
                   ),
                 ),
-              ],
+              ),
+          ],
+        );
+        final title = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('QUMAWEAR   /   KZ',
+                style: TextStyle(
+                    color: cream,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 2,
+                    fontSize: 10)),
+            const SizedBox(height: 17),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text('86 / 11 / 22',
+                  style: TextStyle(
+                      color: cream,
+                      fontWeight: FontWeight.w900,
+                      fontSize: wide ? 68 : 44,
+                      height: .95,
+                      letterSpacing: -1.6)),
             ),
+            const SizedBox(height: 9),
+            const Text('Интеллигентно qu!',
+                style: TextStyle(color: cream, fontSize: 13)),
+            const SizedBox(height: 17),
+            FilledButton(
+              onPressed: openCatalog,
+              style: FilledButton.styleFrom(
+                backgroundColor: cream,
+                foregroundColor: dark,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(3)),
+              ),
+              child: const Text('Смотреть коллекцию'),
+            ),
+          ],
+        );
+        return DecoratedBox(
+          decoration: BoxDecoration(
+              color: dark, borderRadius: BorderRadius.circular(6)),
+          child: Padding(
+            padding: EdgeInsets.all(wide ? 29 : 17),
+            child: wide
+                ? Row(children: [
+                    Expanded(child: title),
+                    const SizedBox(width: 18),
+                    Expanded(child: photos)
+                  ])
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [title, const SizedBox(height: 16), photos]),
           ),
         );
       },
     );
   }
-}
-
-class _PrintGrid extends CustomPainter {
-  const _PrintGrid();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFF4A443C)
-      ..strokeWidth = 1
-      ..style = PaintingStyle.stroke;
-    final start = size.width * .63;
-    for (double y = 23; y < size.height; y += 21) {
-      canvas.drawLine(Offset(start, y), Offset(size.width, y), paint);
-    }
-    for (double x = start; x < size.width; x += 21) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-    final radical = paint..color = const Color(0xFF997059);
-    final center = Offset(size.width * .87, size.height * .54);
-    canvas.drawCircle(center, size.height * .26, radical);
-    canvas.drawCircle(center, size.height * .17, radical);
-    canvas.drawLine(Offset(center.dx, center.dy - 68),
-        Offset(center.dx, center.dy + 68), radical);
-    canvas.drawLine(Offset(center.dx - 68, center.dy),
-        Offset(center.dx + 68, center.dy), radical);
-  }
-
-  @override
-  bool shouldRepaint(_PrintGrid oldDelegate) => false;
 }

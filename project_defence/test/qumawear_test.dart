@@ -52,7 +52,7 @@ void main() {
         return requests == 1
             ? http.Response('', 503)
             : http.Response(body(), 200);
-      }));
+      }), demo: true);
       await tester.pumpWidget(
         ChangeNotifierProvider(
           create: (_) => ShopStore(prefs),

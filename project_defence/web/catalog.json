@@ -1,0 +1,7 @@
+{
+  "products": [
+    {"id": 1086, "title": "Jeltoqsan 86", "description": "Чёрная футболка. Кремовый принт JELTOQSAN и номер 86 на спине.", "price": 12990, "currency": "KZT", "imageAsset": "assets/brand/jeltoqsan.jpg"},
+    {"id": 1011, "title": "Janaozen 11", "description": "Чёрная футболка. Принт JANAOZEN и номер 11 с контуром на спине.", "price": 12990, "currency": "KZT", "imageAsset": "assets/brand/janaozen.jpg"},
+    {"id": 1022, "title": "Qantar 22", "description": "Чёрная футболка. Кремовый принт QANTAR и номер 22 на спине.", "price": 12990, "currency": "KZT", "imageAsset": "assets/brand/qantar.jpg"}
+  ]
+}

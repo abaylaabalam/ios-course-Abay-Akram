@@ -1,6 +1,6 @@
 # Qumawear
 
-Flutter storefront for a university defense. The brand is Qumawear; products and prices in USD come from the public [DummyJSON demo catalog](https://dummyjson.com/docs/products), not the brand's real inventory. There is no real checkout.
+Flutter storefront for a university defense. The brand collection uses Qumawear’s own public Instagram photos. The web app reads a JSON endpoint; the iOS app can use the same cloud endpoint with `--dart-define=QUMA_CATALOG_URL=https://.../catalog.json`. Without that flag, iOS reads a bundled snapshot. Listed prices come from the earlier class prototype, not verified current offers. There is no real checkout.
 
 ## Run on the Mac
 
@@ -13,7 +13,7 @@ flutter devices
 flutter run -d <simulator-id>
 ```
 
-Replace `<simulator-id>` with the iPhone device ID from the output. For a browser preview, use `flutter run -d chrome`.
+Replace `<simulator-id>` with the iPhone device ID from the output. For the live REST requirement on iOS, add the cloud catalog flag shown above. For a browser preview, use `flutter run -d chrome`.
 
 ```sh
 flutter analyze
@@ -34,7 +34,7 @@ Upload the contents of `build/web` to a static hosting service if you want a dem
 
 ## Three-minute demo
 
-1. **0:00–0:45:** Open the catalog. Explain that the products come from a REST API. Tap a product and show the Hero transition.
+1. **0:00–0:45:** Open the catalog. In the browser or when using the cloud catalog flag, explain that the products come from the HTTP JSON endpoint. Tap a product and show the Hero transition.
 2. **0:45–1:35:** Add it to the cart. Open the cart, change the quantity, then return to the catalog to show the badge updates on another screen.
 3. **1:35–2:20:** Switch to dark mode, completely quit the app, reopen it and show that both the theme and cart stay. Test this on the simulator before the defense.
 4. **2:20–3:00:** Point to `context.watch` in `cart_button.dart`, `context.read` in `detail_screen.dart`, and `Product.fromJson` in the model. For the retry flow: turn network off, pull to refresh, then reconnect and tap «Повторить».
@@ -43,4 +43,4 @@ Upload the contents of `build/web` to a static hosting service if you want a dem
 
 **Why convert price with num?** JSON can send integers and decimals. Both are num, so both can be converted to a double.
 
-**What stays offline?** The cart and theme. The catalog needs the internet; without it, the catalog shows Retry, and saved items remain accessible through the cart button.
+**What stays offline?** The cart and theme. In HTTP mode the catalog needs a connection and shows Retry on failure; saved items remain accessible through the cart button. The default iOS bundled snapshot is available offline.
