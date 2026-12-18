@@ -26,7 +26,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   Future<void> reload() async {
     final request = widget.api.fetchProducts();
-    setState(() => products = request);
+    setState(() {
+      products = request;
+    });
     try {
       await request;
     } catch (_) {
