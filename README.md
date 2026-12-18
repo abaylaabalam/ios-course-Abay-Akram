@@ -1,9 +1,9 @@
-# Mobile Development | RMPFlutter 3301
+# Qumawear
 
-## Final project: Qumawear
+A Flutter shop made for the Mobile Development course (RMPFlutter 3301).
 
-- [Project setup, screenshots and dependencies](project_defence/README.md)
-- [Flutter source](project_defence/lib/)
+- [How to run the app and see the screenshots](project_defence/README.md)
+- [App code](project_defence/lib/)
 - [Tests](project_defence/test/)
 
-Previous classwork and homework remain in their original folders.
+Classwork and homework are in their own folders.
