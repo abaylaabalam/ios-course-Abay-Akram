@@ -219,6 +219,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       children: [
                         Divider(),
                         SizedBox(height: 7),
+                        Text('Әр санның артында бір оқиға бар.',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w800, fontSize: 17)),
+                        SizedBox(height: 5),
+                        Text('JELTOQSAN   /   JANAOZEN   /   QANTAR',
+                            style: TextStyle(fontSize: 10, letterSpacing: .7)),
+                        SizedBox(height: 12),
                         Text('QUMAWEAR   /   86 · 11 · 22',
                             style: TextStyle(
                                 fontSize: 10,

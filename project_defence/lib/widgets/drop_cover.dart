@@ -55,13 +55,13 @@ class DropCover extends StatelessWidget {
         final title = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('QUMAWEAR   /   KZ',
+            const Text('QUMAWEAR   /   COLLECTION 01',
                 style: TextStyle(
                     color: cream,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 2,
                     fontSize: 10)),
-            const SizedBox(height: 17),
+            const SizedBox(height: 24),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
@@ -69,12 +69,12 @@ class DropCover extends StatelessWidget {
                   style: TextStyle(
                       color: cream,
                       fontWeight: FontWeight.w900,
-                      fontSize: wide ? 68 : 44,
+                      fontSize: wide ? 99 : 48,
                       height: .95,
                       letterSpacing: -1.6)),
             ),
-            const SizedBox(height: 9),
-            const Text('Интеллигентно qu!',
+            const SizedBox(height: 16),
+            const Text('Qusañ, интеллигентно qu!',
                 style: TextStyle(color: cream, fontSize: 13)),
             const SizedBox(height: 17),
             FilledButton(
@@ -93,7 +93,7 @@ class DropCover extends StatelessWidget {
           decoration: BoxDecoration(
               color: dark, borderRadius: BorderRadius.circular(6)),
           child: Padding(
-            padding: EdgeInsets.all(wide ? 29 : 17),
+            padding: EdgeInsets.all(wide ? 40 : 18),
             child: wide
                 ? Row(children: [
                     Expanded(child: title),
