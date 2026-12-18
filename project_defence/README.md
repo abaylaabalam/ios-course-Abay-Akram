@@ -1,6 +1,6 @@
 # Qumawear
 
-Flutter storefront for a university defense. The brand collection uses Qumawear’s own public Instagram photos. The web app reads a JSON endpoint; the iOS app can use the same cloud endpoint with `--dart-define=QUMA_CATALOG_URL=https://.../catalog.json`. Without that flag, iOS reads a bundled snapshot. Prices are confirmed off-site in WhatsApp. The app does not charge or send orders automatically.
+Flutter storefront for a university defense. The brand collection uses Qumawear’s own public Instagram photos. The web app reads a JSON endpoint; the iOS app can use the same cloud endpoint with `--dart-define=QUMA_CATALOG_URL=https://.../catalog.json`. Without that flag, iOS reads a bundled snapshot. T-shirts cost 14,990 KZT and the sticker pack costs 1,500 KZT. WhatsApp is used to confirm the order and available sizes. Four featured listings have a labeled front mockup generated from the collection’s reference photos; the original print photo is the second image. The app does not charge or send orders automatically.
 
 ## Run on the Mac
 

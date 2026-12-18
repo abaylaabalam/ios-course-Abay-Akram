@@ -11,9 +11,13 @@ class CartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<ShopStore>();
+    final allPriced = store.cart.isNotEmpty &&
+        store.cart.every((item) => !item.product.priceOnRequest);
     final orderText = [
       'Сәлем! Мына үлгілерге тапсырыс бергім келеді:',
       for (final item in store.cart) '${item.product.title} × ${item.quantity}',
+      if (allPriced)
+        'Барлығы: ${priceLabel(store.total, currency: store.cart.first.product.currency)}',
     ].join('\n');
     return Scaffold(
       appBar: AppBar(

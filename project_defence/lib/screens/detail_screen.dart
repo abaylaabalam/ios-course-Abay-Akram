@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../models/product.dart';
 import '../providers/shop_store.dart';
 import '../widgets/cart_button.dart';
-import '../widgets/product_photo.dart';
+import '../widgets/product_gallery.dart';
 import '../widgets/whatsapp_button.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -78,7 +78,7 @@ class DetailScreen extends StatelessWidget {
               children: [
                 if (wide)
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(flex: 6, child: ProductPhoto(product: product)),
+                    Expanded(flex: 6, child: ProductGallery(product: product)),
                     const SizedBox(width: 38),
                     Expanded(
                         flex: 4,
@@ -87,7 +87,7 @@ class DetailScreen extends StatelessWidget {
                             child: info)),
                   ])
                 else ...[
-                  ProductPhoto(product: product),
+                  ProductGallery(product: product),
                   const SizedBox(height: 18),
                   info
                 ],

@@ -27,6 +27,30 @@ class ShopStore extends ChangeNotifier {
   int get count => _cart.fold(0, (sum, item) => sum + item.quantity);
   double get total => _cart.fold(0.0, (sum, item) => sum + item.total);
 
+  Future<void> syncCartPrices(List<Product> products) async {
+    final latest = {for (final product in products) product.id: product};
+    var changed = false;
+    for (var i = 0; i < _cart.length; i++) {
+      final item = _cart[i];
+      final current = latest[item.product.id];
+      if (current == null ||
+          (current.price == item.product.price &&
+              current.currency == item.product.currency &&
+              current.priceOnRequest == item.product.priceOnRequest)) {
+        continue;
+      }
+      _cart[i] = CartItem(product: current, quantity: item.quantity);
+      changed = true;
+    }
+    if (changed) await saveCart();
+  }
+
+  Future<void> saveCart() async {
+    notifyListeners();
+    await prefs.setString(
+        cartKey, jsonEncode(_cart.map((item) => item.toJson()).toList()));
+  }
+
   Future<void> changeQuantity(Product product, int delta) async {
     final index = _cart.indexWhere((item) => item.product.id == product.id);
     final current = index < 0 ? 0 : _cart[index].quantity;
@@ -40,9 +64,7 @@ class ShopStore extends ChangeNotifier {
     } else {
       return;
     }
-    notifyListeners();
-    await prefs.setString(
-        cartKey, jsonEncode(_cart.map((item) => item.toJson()).toList()));
+    await saveCart();
   }
 
   Future<void> setDarkMode(bool value) async {

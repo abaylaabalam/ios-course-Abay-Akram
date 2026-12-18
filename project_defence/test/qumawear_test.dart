@@ -30,7 +30,22 @@ void main() {
     expect(catalog.length, 20);
     expect(catalog.where((item) => item.kind == 'shirt').length, 19);
     expect(catalog.where((item) => item.kind == 'stickers').length, 1);
-    expect(catalog.every((item) => item.priceOnRequest), isTrue);
+    expect(
+        catalog.every((item) => !item.priceOnRequest && item.currency == 'KZT'),
+        isTrue);
+    expect(
+        catalog
+            .where((item) => item.kind == 'shirt')
+            .map((item) => item.price)
+            .toSet(),
+        {14990.0});
+    expect(catalog.singleWhere((item) => item.kind == 'stickers').price, 1500);
+    final fronts = catalog.where((item) => item.frontMockup != null).toList();
+    expect(fronts.length, 4);
+    for (final item in fronts) {
+      expect((await rootBundle.load(item.frontMockup!)).lengthInBytes,
+          greaterThan(0));
+    }
     for (final item in catalog) {
       expect((await rootBundle.load(item.imageAsset!)).lengthInBytes,
           greaterThan(0));
@@ -60,6 +75,21 @@ void main() {
     expect(restarted.count, 2);
     expect(restarted.total, 38.0);
     expect(restarted.darkMode, isFalse);
+  });
+
+  test('A saved cart gets new prices without losing quantity', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final store = ShopStore(prefs);
+    final old =
+        Product.fromJson({...productJson, 'price': 0, 'priceOnRequest': true});
+    final latest =
+        Product.fromJson({...productJson, 'price': 14990, 'currency': 'KZT'});
+    await store.changeQuantity(old, 2);
+    await store.syncCartPrices([latest]);
+    expect(store.count, 2);
+    expect(store.total, 29980);
+    expect(ShopStore(prefs).total, 29980);
   });
 
   for (final width in [320.0, 390.0, 430.0, 1024.0]) {
@@ -105,6 +135,11 @@ void main() {
       await tester.tap(poster);
       await tester.pumpAndSettle();
       expect(find.text('Тауар туралы'), findsOneWidget);
+      await tester.tap(find.text('Артқы бет · түпнұсқа'));
+      await tester.pumpAndSettle();
+      final back = tester.widget<ChoiceChip>(
+          find.widgetWithText(ChoiceChip, 'Артқы бет · түпнұсқа'));
+      expect(back.selected, isTrue);
       Navigator.of(tester.element(find.text('Тауар туралы'))).pop();
       await tester.pumpAndSettle();
       final photo = find.byType(ProductPhoto).first;

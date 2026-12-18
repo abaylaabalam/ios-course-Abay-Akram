@@ -18,7 +18,7 @@ class ProductTile extends StatelessWidget {
           Expanded(
             child: SizedBox(
               width: double.infinity,
-              child: ProductPhoto(product: product),
+              child: ProductPhoto(product: product, front: true),
             ),
           ),
           const SizedBox(height: 8),
@@ -27,6 +27,11 @@ class ProductTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.w700)),
+          if (product.frontMockup != null)
+            const Text('Алдыңғы бет · макет',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11)),
           Text(
               product.priceOnRequest
                   ? 'Бағасы сұрау бойынша'

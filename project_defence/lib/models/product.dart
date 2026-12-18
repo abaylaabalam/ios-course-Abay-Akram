@@ -20,6 +20,12 @@ class Product {
   final String currency;
   final bool priceOnRequest;
   final String kind;
+  String? get frontMockup => switch (id) {
+        1086 || 1011 || 1022 => 'assets/brand/front-collection.webp',
+        1104 => 'assets/brand/front-nan.webp',
+        _ => null,
+      };
+
   String get displayPrice =>
       priceOnRequest ? 'Бағасын сұрау' : priceLabel(price, currency: currency);
 

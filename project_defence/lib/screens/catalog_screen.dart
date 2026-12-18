@@ -31,7 +31,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   @override
   void initState() {
     super.initState();
-    products = widget.api.fetchProducts();
+    products = loadProducts();
   }
 
   @override
@@ -40,8 +40,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
     super.dispose();
   }
 
+  Future<List<Product>> loadProducts() async {
+    final loaded = await widget.api.fetchProducts();
+    if (mounted) await context.read<ShopStore>().syncCartPrices(loaded);
+    return loaded;
+  }
+
   Future<void> reload() async {
-    final request = widget.api.fetchProducts();
+    final request = loadProducts();
     setState(() {
       products = request;
     });
