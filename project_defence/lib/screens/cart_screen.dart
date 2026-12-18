@@ -64,10 +64,16 @@ class CartScreen extends StatelessWidget {
                                     icon: const Icon(Icons.add),
                                   ),
                                   const SizedBox(width: 12),
-                                  Text(item.product.priceOnRequest
-                                      ? item.product.displayPrice
-                                      : priceLabel(item.total,
-                                          currency: item.product.currency)),
+                                  if (item.product.priceOnRequest)
+                                    WhatsAppButton(
+                                      compact: true,
+                                      label: 'Бағасын сұрау',
+                                      message:
+                                          priceQuestion(item.product.title),
+                                    )
+                                  else
+                                    Text(priceLabel(item.total,
+                                        currency: item.product.currency)),
                                 ],
                               )
                             ],
