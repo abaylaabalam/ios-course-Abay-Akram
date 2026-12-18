@@ -21,10 +21,6 @@ const productJson = {
   'thumbnail': 'https://example.invalid/shirt.png',
 };
 
-String body() => jsonEncode({
-      'products': [productJson]
-    });
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -77,7 +73,15 @@ void main() {
         requests++;
         return requests == 1
             ? http.Response('', 503)
-            : http.Response(body(), 200);
+            : http.Response(
+                jsonEncode({
+                  'products': [
+                    productJson,
+                    {...productJson, 'id': 1086, 'title': 'Желтоқсан 86'}
+                  ]
+                }),
+                200,
+                headers: {'content-type': 'application/json; charset=utf-8'});
       }), demo: true);
       await tester.pumpWidget(
         ChangeNotifierProvider(
@@ -92,6 +96,17 @@ void main() {
       expect(find.text('Топтаманы көру'), findsNothing);
       expect(find.byIcon(Icons.menu), findsNothing);
       expect(find.text('City Shirt'), findsOneWidget);
+      final poster = find.byWidgetPredicate((widget) =>
+          widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName ==
+              'assets/brand/campaign-86.jpg');
+      expect(poster, findsOneWidget);
+      await tester.tap(poster);
+      await tester.pumpAndSettle();
+      expect(find.text('Тауар туралы'), findsOneWidget);
+      Navigator.of(tester.element(find.text('Тауар туралы'))).pop();
+      await tester.pumpAndSettle();
       final photo = find.byType(ProductPhoto).first;
       await tester.ensureVisible(photo);
       await tester.pumpAndSettle();
