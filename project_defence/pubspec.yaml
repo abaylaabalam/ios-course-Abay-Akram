@@ -23,7 +23,12 @@ flutter:
     - assets/brand/
     - assets/brand/archive/
   fonts:
-    - family: Unbounded
+    - family: MedeoDisplay
       fonts:
-        - asset: assets/fonts/Unbounded800.ttf
-          weight: 800
+        - asset: assets/fonts/MedeoSansDisplay-Black.ttf
+          weight: 900
+    - family: MedeoSans
+      fonts:
+        - asset: assets/fonts/MedeoSans-Regular.ttf
+        - asset: assets/fonts/MedeoSans-Bold.ttf
+          weight: 700

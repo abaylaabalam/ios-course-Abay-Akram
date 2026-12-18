@@ -1,72 +1,54 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
-import 'drop_cover.dart';
 import 'product_photo.dart';
+import 'campaign_strip.dart';
 
 class LookbookEntry extends StatelessWidget {
-  const LookbookEntry(
-      {super.key,
-      required this.item,
-      required this.index,
-      required this.onOpen});
+  const LookbookEntry({super.key, required this.item, required this.onOpen});
   final Product item;
-  final int index;
   final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Material(
-      color: colors.surfaceContainerLow,
-      child: LayoutBuilder(
-        builder: (context, bounds) {
-          final wide = bounds.maxWidth > 610;
-          final photo = SizedBox(
-              height: wide ? 340 : 150, child: ProductPhoto(product: item));
-          final number = (index + 1).toString().padLeft(2, '0');
-          final text = Padding(
-            padding: EdgeInsets.all(wide ? 27 : 11),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('$number  /  ТОПТАМА',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        color: colors.primary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 9)),
-                const SizedBox(height: 8),
-                Text(item.title,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        fontFamily: item.currency == 'KZT' ? null : displayFace,
-                        fontWeight: FontWeight.w800,
-                        fontSize: wide ? 29 : 13)),
-                const SizedBox(height: 6),
-                Text(item.displayPrice),
-                const SizedBox(height: 7),
-                TextButton(
-                    onPressed: onOpen, child: const Text('Үлгіні көру ↗')),
-              ],
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onOpen,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: ProductPhoto(product: item)),
+            const SizedBox(height: 11),
+            Text(item.title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Text(item.displayPrice,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    fontSize: 13,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant)),
+            const SizedBox(height: 8),
+            Center(
+              child: FilledButton(
+                onPressed: onOpen,
+                style: FilledButton.styleFrom(
+                  backgroundColor: campaignOrange,
+                  foregroundColor: Colors.black,
+                  minimumSize: const Size(115, 40),
+                  textStyle: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 13),
+                ),
+                child: const Text('Сатып алу'),
+              ),
             ),
-          );
-          return InkWell(
-            onTap: onOpen,
-            child: Row(
-              children: index.isOdd
-                  ? [
-                      Expanded(flex: wide ? 4 : 1, child: text),
-                      Expanded(flex: wide ? 5 : 1, child: photo)
-                    ]
-                  : [
-                      Expanded(flex: wide ? 5 : 1, child: photo),
-                      Expanded(flex: wide ? 4 : 1, child: text)
-                    ],
-            ),
-          );
-        },
+          ],
+        ),
       ),
     );
   }

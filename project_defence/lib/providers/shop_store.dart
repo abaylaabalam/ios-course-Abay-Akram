@@ -5,7 +5,7 @@ import '../models/cart_item.dart';
 import '../models/product.dart';
 
 class ShopStore extends ChangeNotifier {
-  ShopStore(this.prefs) : darkMode = prefs.getBool('darkMode') ?? false {
+  ShopStore(this.prefs) : darkMode = prefs.getBool('darkMode') ?? true {
     final saved = prefs.getString(cartKey);
     if (saved == null) return;
     try {

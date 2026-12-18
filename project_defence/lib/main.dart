@@ -46,7 +46,7 @@ ThemeData shopTheme(Brightness brightness) {
     brightness: brightness,
     dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
   ).copyWith(
-    surface: dark ? const Color(0xFF141414) : Colors.white,
+    surface: dark ? const Color(0xFF0A0A0A) : Colors.white,
     onSurface: dark ? Colors.white : const Color(0xFF141414),
     primary: dark ? Colors.white : const Color(0xFF141414),
     onPrimary: dark ? const Color(0xFF141414) : Colors.white,
@@ -61,6 +61,7 @@ ThemeData shopTheme(Brightness brightness) {
   const corners = RoundedRectangleBorder();
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'MedeoSans',
     colorScheme: neutral,
     scaffoldBackgroundColor: neutral.surface,
     appBarTheme: const AppBarTheme(

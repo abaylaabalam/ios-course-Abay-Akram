@@ -79,17 +79,20 @@ void main() {
       expect(find.text('Қайта көру'), findsOneWidget);
       await tester.tap(find.text('Қайта көру'));
       await tester.pumpAndSettle();
-      expect(find.text('City Shirt'), findsOneWidget);
-      final details = find.text('Үлгіні көру ↗');
-      if (width > 600) {
-        await tester.drag(find.byType(CustomScrollView), const Offset(0, -330));
+      await tester.tap(find.text('Топтаманы көру'));
+      await tester.pumpAndSettle();
+      final details = find.text('Сатып алу');
+      if (details.evaluate().isEmpty ||
+          !details.hitTestable().evaluate().isNotEmpty) {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -275));
         await tester.pumpAndSettle();
       }
+      expect(find.text('City Shirt'), findsOneWidget);
       await tester.ensureVisible(details);
       await tester.pumpAndSettle();
       await tester.tap(details);
       await tester.pumpAndSettle();
-      final button = find.text('Себетке қосу');
+      final button = find.text('Сатып алу');
       await tester.ensureVisible(button);
       await tester.tap(button);
       await tester.pumpAndSettle();

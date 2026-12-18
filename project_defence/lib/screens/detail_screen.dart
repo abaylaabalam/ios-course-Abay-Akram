@@ -1,80 +1,105 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/product.dart';
-import '../widgets/whatsapp_button.dart';
 import '../providers/shop_store.dart';
 import '../widgets/cart_button.dart';
+import '../widgets/campaign_strip.dart';
+import '../widgets/drop_cover.dart';
 import '../widgets/product_photo.dart';
+import '../widgets/whatsapp_button.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.product});
   final Product product;
 
+  Future<void> add(BuildContext context) async {
+    try {
+      await context.read<ShopStore>().changeQuantity(product, 1);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Себетке қосылды')),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Себетті сақтай алмадық.')),
+      );
+    }
+  }
+
+  Widget buy(BuildContext context) => FilledButton.icon(
+        onPressed: () => add(context),
+        icon: const Icon(Icons.add_shopping_cart),
+        label: const Text('Сатып алу'),
+        style: FilledButton.styleFrom(
+            minimumSize: const Size(180, 45),
+            backgroundColor: campaignOrange,
+            foregroundColor: Colors.black),
+      );
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-          title: const Text('Тауар туралы'), actions: const [CartButton()]),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(18, 6, 18, 12),
-        child: Center(
-          heightFactor: 1,
-          child: SizedBox(
-            width: 624,
-            child: FilledButton.icon(
-              onPressed: () async {
-                try {
-                  await context.read<ShopStore>().changeQuantity(product, 1);
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Себетке қосылды')),
-                  );
-                } catch (_) {
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Себетті сақтай алмадық.')),
-                  );
-                }
-              },
-              icon: const Icon(Icons.add_shopping_cart),
-              label: const Text('Себетке қосу'),
+    return LayoutBuilder(builder: (context, constraints) {
+      final wide = constraints.maxWidth >= 720;
+      final info = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(product.title,
+              style: TextStyle(
+                  fontFamily: displayFace,
+                  fontSize: wide ? 36 : 24,
+                  fontWeight: FontWeight.w900)),
+          const SizedBox(height: 12),
+          Text(product.displayPrice,
+              style: Theme.of(context).textTheme.titleLarge),
+          if (wide) ...[const SizedBox(height: 17), buy(context)],
+          const SizedBox(height: 20),
+          Text(product.description),
+          if (product.priceOnRequest) ...[
+            const SizedBox(height: 12),
+            Text(product.kind == 'stickers'
+                ? 'Бағасын WhatsApp арқылы біле аласың.'
+                : 'Бағасы мен өлшемін WhatsApp арқылы біле аласың.'),
+            const SizedBox(height: 8),
+            const WhatsAppButton(),
+          ],
+        ],
+      );
+      return Scaffold(
+        appBar: AppBar(
+            title: const Text('Тауар туралы'), actions: const [CartButton()]),
+        bottomNavigationBar: wide
+            ? null
+            : SafeArea(
+                minimum: const EdgeInsets.fromLTRB(18, 5, 18, 12),
+                child: buy(context),
+              ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1180),
+            child: ListView(
+              padding: EdgeInsets.all(wide ? 34 : 18),
+              children: [
+                if (wide)
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Expanded(flex: 6, child: ProductPhoto(product: product)),
+                    const SizedBox(width: 38),
+                    Expanded(
+                        flex: 4,
+                        child: Padding(
+                            padding: const EdgeInsets.only(top: 12),
+                            child: info)),
+                  ])
+                else ...[
+                  ProductPhoto(product: product),
+                  const SizedBox(height: 18),
+                  info
+                ],
+              ],
             ),
           ),
         ),
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 660),
-          child: ListView(
-            padding: const EdgeInsets.all(18),
-            children: [
-              ProductPhoto(product: product),
-              const SizedBox(height: 18),
-              Text(product.title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium
-                      ?.copyWith(fontWeight: FontWeight.w900)),
-              const SizedBox(height: 8),
-              Text(product.displayPrice,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w800)),
-              const SizedBox(height: 14),
-              Text(product.description),
-              if (product.priceOnRequest) ...[
-                const SizedBox(height: 12),
-                Text(product.kind == 'stickers'
-                    ? 'Бағасын WhatsApp арқылы біле аласың.'
-                    : 'Бағасы мен өлшемін WhatsApp арқылы біле аласың.'),
-                const SizedBox(height: 8),
-                const WhatsAppButton(),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
+      );
+    });
   }
 }
