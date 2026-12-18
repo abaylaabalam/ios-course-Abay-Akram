@@ -5,6 +5,7 @@ import '../models/product.dart';
 import '../providers/shop_store.dart';
 import '../services/catalog_api.dart';
 import '../widgets/cart_button.dart';
+import '../widgets/brand_image.dart';
 import '../widgets/product_tile.dart';
 import 'detail_screen.dart';
 
@@ -86,11 +87,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
         title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image(
-              image: AssetImage('assets/brand/quma-logo-white.png'),
-              width: 27,
-              height: 27,
-            ),
+            BrandImage('assets/brand/quma-logo-white.png',
+                width: 27, height: 27),
             SizedBox(width: 8),
             Flexible(
               child: Text('QUMAWEAR',
@@ -140,18 +138,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
             );
           }
 
-          final loaded = snapshot.data ?? [];
-          final items = loaded.where(matches).toList();
-          Product? featured;
-          if (category == 'all' && query.isEmpty) {
-            for (final item in loaded) {
-              if (item.id == 1086) {
-                featured = item;
-                break;
-              }
-            }
-          }
-          final posterProduct = featured;
+          final items = (snapshot.data ?? []).where(matches).toList();
           return LayoutBuilder(builder: (context, constraints) {
             final columns = constraints.maxWidth >= 960
                 ? 4
@@ -200,40 +187,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       ),
                     ),
                   ),
-                  if (posterProduct != null)
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                        child: InkWell(
-                          onTap: () => openProduct(posterProduct),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                'assets/brand/campaign-86.jpg',
-                                width: 112,
-                                height: 76,
-                                fit: BoxFit.cover,
-                                excludeFromSemantics: true,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  posterProduct.title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style:
-                                      Theme.of(context).textTheme.titleMedium,
-                                ),
-                              ),
-                              const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8),
-                                child: Icon(Icons.chevron_right),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                     sliver: items.isEmpty

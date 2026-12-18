@@ -14,9 +14,7 @@ class DetailScreen extends StatelessWidget {
     try {
       await context.read<ShopStore>().changeQuantity(product, 1);
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Себетке қосылды')),
-      );
+      showQumaNotice(context, 'Себетке қосылды');
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

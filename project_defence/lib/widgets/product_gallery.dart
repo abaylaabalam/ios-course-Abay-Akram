@@ -23,9 +23,11 @@ class _ProductGalleryState extends State<ProductGallery> {
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
-    if (product.frontMockup == null) return ProductPhoto(product: product);
+    if (product.alternateMockup == null) return ProductPhoto(product: product);
 
-    const labels = ['Алдыңғы бет · макет', 'Артқы бет · түпнұсқа'];
+    final labels = product.originalIsBack
+        ? const ['Артқы бет · түпнұсқа', 'Алдыңғы бет · макет']
+        : const ['Алдыңғы бет · түпнұсқа', 'Артқы бет · макет'];
     return Column(
       children: [
         AspectRatio(
@@ -34,8 +36,8 @@ class _ProductGalleryState extends State<ProductGallery> {
             controller: pages,
             onPageChanged: (index) => setState(() => current = index),
             children: [
-              ProductPhoto(product: product, front: true),
-              ProductPhoto(product: product, hero: false),
+              ProductPhoto(product: product),
+              ProductPhoto(product: product, alternate: true, hero: false),
             ],
           ),
         ),

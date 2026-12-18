@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import 'brand_image.dart';
 
 class ProductPhoto extends StatelessWidget {
   const ProductPhoto({
     super.key,
     required this.product,
     this.hero = true,
-    this.front = false,
+    this.alternate = false,
   });
   final Product product;
   final bool hero;
-  final bool front;
+  final bool alternate;
 
   @override
   Widget build(BuildContext context) {
     const fallback = Center(child: Icon(Icons.checkroom, size: 42));
-    final mockup = front ? product.frontMockup : null;
+    final mockup = alternate ? product.alternateMockup : null;
     final localImage = mockup ?? product.imageAsset;
     final image = localImage == null
         ? Image.network(
@@ -23,14 +24,14 @@ class ProductPhoto extends StatelessWidget {
             fit: BoxFit.contain,
             errorBuilder: (_, error, stack) => fallback,
           )
-        : Image.asset(localImage,
-            fit: BoxFit.contain, errorBuilder: (_, error, stack) => fallback);
+        : BrandImage(localImage);
     final picture = ClipRRect(
       borderRadius: BorderRadius.zero,
       child: ColoredBox(
-        color: mockup == null &&
-                const {1103, 1105, 1107, 1109, 1110, 1111, 1112, 1119}
-                    .contains(product.id)
+        color: mockup == 'assets/brand/back-white.webp' ||
+                mockup == null &&
+                    const {1103, 1105, 1107, 1109, 1110, 1111, 1112, 1119}
+                        .contains(product.id)
             ? Colors.black
             : Colors.white,
         child: AspectRatio(

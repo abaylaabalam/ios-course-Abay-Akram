@@ -20,11 +20,17 @@ class Product {
   final String currency;
   final bool priceOnRequest;
   final String kind;
-  String? get frontMockup => switch (id) {
-        1086 || 1011 || 1022 => 'assets/brand/front-collection.webp',
-        1104 => 'assets/brand/front-nan.webp',
-        _ => null,
-      };
+  bool get originalIsBack => const {1086, 1011, 1022, 1104}.contains(id);
+
+  String? get alternateMockup {
+    if (kind != 'shirt' || imageAsset == null) return null;
+    if (id == 1104) return 'assets/brand/front-nan.webp';
+    if (originalIsBack) return 'assets/brand/front-collection.webp';
+    const white = {1103, 1105, 1107, 1109, 1110, 1111, 1112};
+    return white.contains(id)
+        ? 'assets/brand/back-white.webp'
+        : 'assets/brand/back-black.webp';
+  }
 
   String get displayPrice =>
       priceOnRequest ? 'Бағасын сұрау' : priceLabel(price, currency: currency);

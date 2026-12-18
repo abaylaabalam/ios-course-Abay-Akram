@@ -1,13 +1,36 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'whatsapp_open_native.dart'
-    if (dart.library.js_interop) 'whatsapp_open_web.dart' as platform;
+import 'package:url_launcher/link.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Uri qumaWhatsApp({String? text}) =>
     Uri.https('wa.me', '/77076235733', text == null ? null : {'text': text});
 
 String priceQuestion(String product) =>
     'Сәлем! «$product» үлгісінің бағасы қанша?';
+
+void showQumaNotice(BuildContext context, String message) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: const Color(0xFF111111),
+        duration: const Duration(milliseconds: 1600),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        content: Row(
+          children: [
+            const Icon(Icons.check_circle_outline, color: Color(0xFFFF7758)),
+            const SizedBox(width: 10),
+            Expanded(
+                child:
+                    Text(message, style: const TextStyle(color: Colors.white))),
+          ],
+        ),
+      ),
+    );
+}
 
 class WhatsAppButton extends StatelessWidget {
   const WhatsAppButton({
@@ -24,10 +47,12 @@ class WhatsAppButton extends StatelessWidget {
 
   Future<void> open(BuildContext context) async {
     final uri = qumaWhatsApp(text: message);
-    try {
-      if (await platform.openWhatsApp(uri)) return;
-    } catch (_) {
-      // Show a usable link and order if the host blocks opening the chat.
+    if (!kIsWeb) {
+      try {
+        if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
+      } catch (_) {
+        // Keep the order available even without an external app.
+      }
     }
     if (!context.mounted) return;
     await showDialog<void>(
@@ -36,16 +61,41 @@ class WhatsAppButton extends StatelessWidget {
         title: const Text('WhatsApp'),
         content: SingleChildScrollView(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('Сілтемені көшіріп, Safari не Chrome браузерінде аш.'),
-              const SizedBox(height: 8),
-              const SelectableText('https://wa.me/77076235733'),
+              const SelectableText('+7 707 623 57 33'),
               if (message != null) ...[
                 const SizedBox(height: 12),
                 SelectableText(message!),
               ],
+              const SizedBox(height: 12),
+              Link(
+                uri: uri,
+                target: LinkTarget.blank,
+                builder: (context, followLink) => FilledButton(
+                  onPressed: followLink,
+                  child: const Text('WhatsApp ашу'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => copyQumaText(dialog, message ?? uri.toString(),
+                    success: message == null
+                        ? 'Сілтеме көшірілді.'
+                        : 'Тапсырыс тізімі көшірілді.'),
+                child: Text(message == null
+                    ? 'Сілтемені көшіру'
+                    : 'Тапсырыс тізімін көшіру'),
+              ),
+              TextButton(
+                onPressed: () => copyQumaText(dialog, uri.toString(),
+                    success: 'Сілтеме көшірілді.'),
+                child: const Text('Чат сілтемесін көшіру'),
+              ),
+              const Text(
+                'Браузер чат ашуға рұқсат бермесе, сілтемені көшіріп аш.',
+                textAlign: TextAlign.center,
+              ),
             ],
           ),
         ),
@@ -53,11 +103,6 @@ class WhatsAppButton extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.pop(dialog),
             child: const Text('Жабу'),
-          ),
-          TextButton(
-            onPressed: () => copyQumaText(dialog, uri.toString(),
-                success: 'Сілтеме көшірілді.'),
-            child: const Text('Сілтемені көшіру'),
           ),
         ],
       ),
@@ -69,16 +114,7 @@ class WhatsAppButton extends StatelessWidget {
     final text =
         Text(label ?? (message == null ? 'WhatsApp-қа жазу' : 'Тапсырыс беру'));
     if (compact) {
-      return TextButton(
-        onPressed: () => open(context),
-        style: TextButton.styleFrom(
-          minimumSize: const Size(0, 40),
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          textStyle: const TextStyle(
-              fontSize: 13, decoration: TextDecoration.underline),
-        ),
-        child: text,
-      );
+      return TextButton(onPressed: () => open(context), child: text);
     }
     if (filled) {
       return FilledButton(onPressed: () => open(context), child: text);
@@ -91,10 +127,7 @@ Future<void> copyQumaText(BuildContext context, String text,
     {required String success}) async {
   try {
     await Clipboard.setData(ClipboardData(text: text));
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(success)),
-    );
+    if (context.mounted) showQumaNotice(context, success);
   } catch (_) {
     if (!context.mounted) return;
     await showDialog<void>(
