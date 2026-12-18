@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:qumawear/main.dart';
+import 'package:qumawear/widgets/whatsapp_button.dart';
 import 'package:qumawear/models/product.dart';
 import 'package:qumawear/providers/shop_store.dart';
 import 'package:qumawear/services/catalog_api.dart';
@@ -39,6 +40,14 @@ void main() {
     }
   });
 
+  test('Checkout uses the brand number and keeps the cart message', () {
+    const message = 'Желтоқсан 86 × 2';
+    final link = qumaWhatsApp(text: message);
+    expect(link.host, 'wa.me');
+    expect(link.path, '/77076235733');
+    expect(link.queryParameters['text'], message);
+  });
+
   test('Integer JSON prices become doubles', () {
     expect(Product.fromJson(productJson).price, isA<double>());
     expect(priceLabel(12990, currency: 'KZT'), '12 990 ₸');
@@ -56,7 +65,7 @@ void main() {
     expect(restarted.darkMode, isTrue);
   });
 
-  for (final width in [320.0, 1024.0]) {
+  for (final width in [320.0, 390.0, 430.0, 1024.0]) {
     testWidgets('Catalog, retry and cart at width $width', (tester) async {
       await tester.binding.setSurfaceSize(Size(width, 740));
       addTearDown(() => tester.binding.setSurfaceSize(null));

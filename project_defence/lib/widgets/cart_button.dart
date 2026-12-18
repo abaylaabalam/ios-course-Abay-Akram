@@ -16,6 +16,8 @@ class CartButton extends StatelessWidget {
       ),
       icon: Badge(
         isLabelVisible: count > 0,
+        backgroundColor: const Color(0xFFFF5129),
+        textColor: Colors.black,
         label: Text('$count'),
         child: const Icon(Icons.shopping_bag_outlined),
       ),

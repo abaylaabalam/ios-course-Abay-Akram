@@ -19,12 +19,15 @@ class ProductPhoto extends StatelessWidget {
           )
         : BrandImage(localImage);
     final picture = ClipRRect(
-      borderRadius: BorderRadius.circular(4),
+      borderRadius: BorderRadius.zero,
       child: ColoredBox(
-        color: Colors.white,
+        color: const {1103, 1105, 1107, 1109, 1110, 1111, 1112, 1119}
+                .contains(product.id)
+            ? Colors.black
+            : Colors.white,
         child: AspectRatio(
           aspectRatio: 1.15,
-          child: Padding(padding: const EdgeInsets.all(10), child: image),
+          child: image,
         ),
       ),
     );

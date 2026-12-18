@@ -12,6 +12,10 @@ class CartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<ShopStore>();
+    final orderText = [
+      'Сәлем! Мына үлгілерге тапсырыс бергім келеді:',
+      for (final item in store.cart) '${item.product.title} × ${item.quantity}',
+    ].join('\n');
     return Scaffold(
       appBar: AppBar(title: Text('Себет (${store.count})')),
       body: store.cart.isEmpty
@@ -82,14 +86,7 @@ class CartScreen extends StatelessWidget {
                     const SizedBox(height: 12),
                     OutlinedButton(
                       onPressed: () async {
-                        final lines = store.cart
-                            .map((i) => '${i.product.title} × ${i.quantity}');
-                        await Clipboard.setData(ClipboardData(
-                          text: [
-                            'Сәлем! Мына үлгілерге тапсырыс бергім келеді:',
-                            ...lines
-                          ].join('\n'),
-                        ));
+                        await Clipboard.setData(ClipboardData(text: orderText));
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
@@ -99,7 +96,7 @@ class CartScreen extends StatelessWidget {
                       child: const Text('Тапсырыс тізімін көшіру'),
                     ),
                     const SizedBox(height: 8),
-                    const WhatsAppButton(filled: true),
+                    WhatsAppButton(filled: true, message: orderText),
                   ],
                 ),
               ),

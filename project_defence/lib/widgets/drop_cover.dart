@@ -35,6 +35,7 @@ class DropCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.sizeOf(context);
+    final phone = media.width < 720;
     return SizedBox(
       height: height,
       width: double.infinity,
@@ -42,9 +43,13 @@ class DropCover extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           const ColoredBox(color: Color(0xFF080808)),
-          const ExcludeSemantics(
-            child:
-                BrandImage('assets/brand/campaign-86.jpg', fit: BoxFit.cover),
+          ExcludeSemantics(
+            child: BrandImage(
+              phone
+                  ? 'assets/brand/campaign-mobile.jpg'
+                  : 'assets/brand/campaign-86.jpg',
+              fit: phone ? BoxFit.contain : BoxFit.cover,
+            ),
           ),
           const DecoratedBox(
             decoration: BoxDecoration(
@@ -61,7 +66,7 @@ class DropCover extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: height * .125,
+            bottom: phone ? 24 : height * .125,
             left: 20,
             right: 20,
             child: Center(

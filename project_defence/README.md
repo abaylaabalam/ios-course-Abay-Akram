@@ -44,3 +44,10 @@ Upload the contents of `build/web` to a static hosting service if you want a dem
 **Why convert price with num?** JSON can send integers and decimals. Both are num, so both can be converted to a double.
 
 **What stays offline?** The cart and theme. In HTTP mode the catalog needs a connection and shows Retry on failure; saved items remain accessible through the cart button. The default iOS bundled snapshot is available offline.
+
+## Android and WhatsApp
+
+With Android Studio and an emulator: `flutter devices`, then `flutter run -d <android-id>`.
+On an actual phone, the browser build is separate from an installed iOS or Android build. Build and run each native target using its own SDK. A private hosted site may require sign-in; for a native REST demonstration, use an HTTPS catalog URL that returns the actual JSON without a login page.
+
+The purchase button adds the item to the cart. The cart's WhatsApp button opens a prefilled order to the brand's WhatsApp. The buyer still chooses whether to send it.

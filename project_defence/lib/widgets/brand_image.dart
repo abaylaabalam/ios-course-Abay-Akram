@@ -1,5 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'brand_image_native.dart'
+    if (dart.library.js_interop) 'brand_image_web.dart' as platform;
 
 class BrandImage extends StatelessWidget {
   const BrandImage(this.path,
@@ -10,18 +11,6 @@ class BrandImage extends StatelessWidget {
   final BoxFit fit;
 
   @override
-  Widget build(BuildContext context) {
-    if (kIsWeb) {
-      return IgnorePointer(
-        child: Image.network(
-          Uri.base.resolve('assets/$path').toString(),
-          width: width,
-          height: height,
-          fit: fit,
-          webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
-        ),
-      );
-    }
-    return Image.asset(path, width: width, height: height, fit: fit);
-  }
+  Widget build(BuildContext context) =>
+      platform.brandAsset(path, width, height, fit);
 }

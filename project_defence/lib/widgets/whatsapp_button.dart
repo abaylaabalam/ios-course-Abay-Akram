@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+Uri qumaWhatsApp({String? text}) =>
+    Uri.https('wa.me', '/77076235733', text == null ? null : {'text': text});
+
 class WhatsAppButton extends StatelessWidget {
-  const WhatsAppButton({super.key, this.filled = false});
+  const WhatsAppButton({super.key, this.filled = false, this.message});
   final bool filled;
+  final String? message;
 
   Future<void> open(BuildContext context) async {
     try {
-      if (await launchUrl(Uri.https('wa.me', '/message/UUEHK4PMTW7SE1'),
+      if (await launchUrl(qumaWhatsApp(text: message),
           mode: LaunchMode.externalApplication)) {
         return;
       }
@@ -16,13 +20,13 @@ class WhatsAppButton extends StatelessWidget {
     }
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-      content: Text('WhatsApp ашылмады: wa.me/message/UUEHK4PMTW7SE1'),
+      content: Text('WhatsApp ашылмады: +7 707 623 57 33'),
     ));
   }
 
   @override
   Widget build(BuildContext context) {
-    const label = Text('WhatsApp-қа жазу');
+    final label = Text(message == null ? 'WhatsApp-қа жазу' : 'Тапсырыс беру');
     if (filled) {
       return FilledButton(onPressed: () => open(context), child: label);
     }

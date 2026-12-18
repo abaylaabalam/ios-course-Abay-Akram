@@ -95,7 +95,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
     return LayoutBuilder(builder: (context, constraints) {
       final width = constraints.maxWidth;
       final wide = width >= 720;
-      final coverHeight = constraints.maxHeight;
+      final coverHeight = wide
+          ? constraints.maxHeight
+          : (width * 1.24 + 86)
+              .clamp(360.0, constraints.maxHeight.clamp(360.0, 1000.0))
+              .toDouble();
       final leadWidth = (width - (wide ? 76 + 54 : 32 + 10)) / (wide ? 4 : 2);
       final stripHeight = (leadWidth / .76) * (wide ? 1 : 2) + (wide ? 94 : 58);
       catalogOffset = coverHeight + stripHeight;
