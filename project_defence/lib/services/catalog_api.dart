@@ -7,8 +7,13 @@ class CatalogApi {
 
   final http.Client client;
 
+  static const catalogUrl = String.fromEnvironment('QUMA_CATALOG_URL');
+  static bool get isDemo => catalogUrl.isEmpty;
+
   Future<List<Product>> fetchProducts() async {
-    final url = Uri.https('dummyjson.com', '/products/category/mens-shirts');
+    final url = isDemo
+        ? Uri.https('dummyjson.com', '/products/category/mens-shirts')
+        : Uri.parse(catalogUrl);
     final response = await client.get(url).timeout(const Duration(seconds: 8));
     if (response.statusCode != 200) {
       throw Exception('Catalog status: ${response.statusCode}');

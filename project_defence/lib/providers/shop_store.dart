@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/cart_item.dart';
 import '../models/product.dart';
+import '../services/catalog_api.dart';
 
 class ShopStore extends ChangeNotifier {
   ShopStore(this.prefs) : darkMode = prefs.getBool('darkMode') ?? false {
-    final saved = prefs.getString('cart');
+    final saved = prefs.getString(cartKey);
     if (saved == null) return;
     try {
       final rows = jsonDecode(saved) as List<dynamic>;
@@ -19,6 +20,7 @@ class ShopStore extends ChangeNotifier {
     }
   }
 
+  static String get cartKey => CatalogApi.isDemo ? 'cart' : 'brandCart';
   final SharedPreferences prefs;
   bool darkMode;
   final List<CartItem> _cart = [];
@@ -41,7 +43,7 @@ class ShopStore extends ChangeNotifier {
     }
     notifyListeners();
     await prefs.setString(
-        'cart', jsonEncode(_cart.map((item) => item.toJson()).toList()));
+        cartKey, jsonEncode(_cart.map((item) => item.toJson()).toList()));
   }
 
   Future<void> setDarkMode(bool value) async {

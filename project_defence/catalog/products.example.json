@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "id": 1001,
+      "title": "Nevada",
+      "description": "",
+      "price": 12990,
+      "currency": "KZT",
+      "imageAsset": "assets/brand/nevada.png"
+    },
+    {
+      "id": 1002,
+      "title": "Janaozen",
+      "description": "",
+      "price": 12990,
+      "currency": "KZT",
+      "imageAsset": "assets/brand/janaozen.jpg"
+    },
+    {
+      "id": 1003,
+      "title": "Qantar",
+      "description": "",
+      "price": 12990,
+      "currency": "KZT",
+      "imageAsset": "assets/brand/qantar.jpg"
+    },
+    {
+      "id": 1004,
+      "title": "Jeltoqsan",
+      "description": "",
+      "price": 12990,
+      "currency": "KZT",
+      "imageAsset": "assets/brand/jeltoqsan.jpg"
+    }
+  ]
+}

@@ -57,7 +57,7 @@ class DetailScreen extends StatelessWidget {
                       .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
-              Text(priceLabel(product.price),
+              Text(priceLabel(product.price, currency: product.currency),
                   style: Theme.of(context)
                       .textTheme
                       .titleLarge

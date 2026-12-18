@@ -25,6 +25,7 @@ String body() => jsonEncode({
 void main() {
   test('Integer JSON prices become doubles', () {
     expect(Product.fromJson(productJson).price, isA<double>());
+    expect(priceLabel(12990, currency: 'KZT'), '12 990 ₸');
   });
 
   test('Reload restores theme, quantities and total', () async {
@@ -63,6 +64,7 @@ void main() {
       await tester.tap(find.text('Повторить'));
       await tester.pumpAndSettle();
       expect(find.text('City Shirt'), findsOneWidget);
+      await tester.ensureVisible(find.text('City Shirt'));
       await tester.tap(find.text('City Shirt'));
       await tester.pumpAndSettle();
       final button = find.text('В корзину');

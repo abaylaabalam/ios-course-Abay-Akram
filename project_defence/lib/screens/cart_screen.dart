@@ -59,7 +59,8 @@ class CartScreen extends StatelessWidget {
                                     icon: const Icon(Icons.add),
                                   ),
                                   const SizedBox(width: 12),
-                                  Text(priceLabel(item.total)),
+                                  Text(priceLabel(item.total,
+                                      currency: item.product.currency)),
                                 ],
                               )
                             ],
@@ -67,7 +68,8 @@ class CartScreen extends StatelessWidget {
                         ),
                       ),
                     const SizedBox(height: 16),
-                    Text('Итого: ${priceLabel(store.total)}',
+                    Text(
+                        'Итого: ${priceLabel(store.total, currency: store.cart.first.product.currency)}',
                         style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),

@@ -5,6 +5,8 @@ class Product {
     required this.description,
     required this.price,
     required this.imageUrl,
+    this.imageAsset,
+    this.currency = 'USD',
   });
 
   final int id;
@@ -12,6 +14,8 @@ class Product {
   final String description;
   final double price;
   final String imageUrl;
+  final String? imageAsset;
+  final String currency;
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
@@ -20,6 +24,8 @@ class Product {
       description: json['description'] as String? ?? '',
       price: (json['price'] as num).toDouble(),
       imageUrl: json['thumbnail'] as String? ?? '',
+      imageAsset: json['imageAsset'] as String?,
+      currency: json['currency'] as String? ?? 'USD',
     );
   }
 
@@ -29,7 +35,19 @@ class Product {
         'description': description,
         'price': price,
         'thumbnail': imageUrl,
+        'imageAsset': imageAsset,
+        'currency': currency,
       };
 }
 
-String priceLabel(double price) => '\$${price.toStringAsFixed(2)}';
+String priceLabel(double price, {String currency = 'USD'}) {
+  if (currency == 'KZT') {
+    final digits = price.round().toString();
+    final grouped = digits.replaceAllMapped(
+      RegExp(r'\d(?=(\d{3})+$)'),
+      (match) => "${match[0]} ",
+    );
+    return '$grouped ₸';
+  }
+  return '\$${price.toStringAsFixed(2)}';
+}
