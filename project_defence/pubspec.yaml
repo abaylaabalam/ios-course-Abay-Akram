@@ -19,3 +19,8 @@ flutter:
   assets:
     - assets/brand/
     - assets/brand/archive/
+  fonts:
+    - family: Unbounded
+      fonts:
+        - asset: assets/fonts/Unbounded800.ttf
+          weight: 800

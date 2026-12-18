@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import 'brand_image.dart';
 
 class ProductPhoto extends StatelessWidget {
   const ProductPhoto({super.key, required this.product, this.hero = true});
@@ -16,15 +17,11 @@ class ProductPhoto extends StatelessWidget {
             fit: BoxFit.contain,
             errorBuilder: (_, error, stack) => fallback,
           )
-        : Image.asset(
-            localImage,
-            fit: BoxFit.contain,
-            errorBuilder: (_, error, stack) => fallback,
-          );
+        : BrandImage(localImage);
     final picture = ClipRRect(
       borderRadius: BorderRadius.circular(4),
       child: ColoredBox(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        color: Colors.white,
         child: AspectRatio(
           aspectRatio: 1.15,
           child: Padding(padding: const EdgeInsets.all(10), child: image),

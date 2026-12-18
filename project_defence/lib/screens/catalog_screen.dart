@@ -4,7 +4,7 @@ import '../models/product.dart';
 import '../providers/shop_store.dart';
 import '../services/catalog_api.dart';
 import '../widgets/cart_button.dart';
-import '../widgets/product_photo.dart';
+import '../widgets/lookbook_entry.dart';
 import '../widgets/drop_cover.dart';
 import 'detail_screen.dart';
 import 'archive_screen.dart';
@@ -116,7 +116,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         const Expanded(
                           child: Text('Коллекция',
                               style: TextStyle(
-                                  fontSize: 25, fontWeight: FontWeight.w900)),
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  fontFamily: displayFace)),
                         ),
                         Text(items.length.toString().padLeft(2, '0'),
                             style: TextStyle(
@@ -130,80 +132,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                   sliver: items.isEmpty
                       ? const SliverToBoxAdapter(child: Text('Нет товаров'))
-                      : SliverGrid.builder(
-                          gridDelegate:
-                              const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 330,
-                            mainAxisExtent: 280,
-                            mainAxisSpacing: 14,
-                            crossAxisSpacing: 12,
-                          ),
+                      : SliverList.separated(
                           itemCount: items.length,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 14),
                           itemBuilder: (context, index) {
                             final item = items[index];
-                            return Material(
-                              color: colors.surfaceContainerLow,
-                              borderRadius: BorderRadius.circular(5),
-                              clipBehavior: Clip.antiAlias,
-                              child: InkWell(
-                                onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                      builder: (_) =>
-                                          DetailScreen(product: item)),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      Expanded(
-                                        child: Stack(
-                                          fit: StackFit.expand,
-                                          children: [
-                                            ProductPhoto(product: item),
-                                            Positioned(
-                                              top: 7,
-                                              left: 7,
-                                              child: DecoratedBox(
-                                                decoration: const BoxDecoration(
-                                                    color: Color(0xFF20201D)),
-                                                child: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 7,
-                                                      vertical: 4),
-                                                  child: Text(
-                                                      (index + 1)
-                                                          .toString()
-                                                          .padLeft(2, '0'),
-                                                      style: const TextStyle(
-                                                          fontSize: 10,
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.w700)),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      const SizedBox(height: 9),
-                                      Text(item.title,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.w700)),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                          priceLabel(item.price,
-                                              currency: item.currency),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                              color: colors.primary,
-                                              fontWeight: FontWeight.w800)),
-                                    ],
+                            return Center(
+                              child: ConstrainedBox(
+                                constraints:
+                                    const BoxConstraints(maxWidth: 1020),
+                                child: LookbookEntry(
+                                  item: item,
+                                  index: index,
+                                  onOpen: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            DetailScreen(product: item)),
                                   ),
                                 ),
                               ),

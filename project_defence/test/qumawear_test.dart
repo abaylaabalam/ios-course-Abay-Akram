@@ -64,8 +64,14 @@ void main() {
       await tester.tap(find.text('Повторить'));
       await tester.pumpAndSettle();
       expect(find.text('City Shirt'), findsOneWidget);
-      await tester.ensureVisible(find.text('City Shirt'));
-      await tester.tap(find.text('City Shirt'));
+      final details = find.text('Открыть ↗');
+      if (width > 600) {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -330));
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(details);
+      await tester.pumpAndSettle();
+      await tester.tap(details);
       await tester.pumpAndSettle();
       final button = find.text('В корзину');
       await tester.ensureVisible(button);

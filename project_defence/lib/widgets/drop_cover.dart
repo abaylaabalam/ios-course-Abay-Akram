@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'brand_image.dart';
+
+const displayFace = 'Unbounded';
 
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key});
@@ -9,18 +12,17 @@ class BrandMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ClipOval(
-          child: Image.asset('assets/brand/logo.jpg',
-              height: 33,
-              width: 33,
-              fit: BoxFit.cover,
-              semanticLabel: 'Qumawear'),
+          child: BrandImage('assets/brand/logo.jpg',
+              height: 33, width: 33, fit: BoxFit.cover),
         ),
         const SizedBox(width: 9),
         const Flexible(
           child: Text('QUMAWEAR',
               overflow: TextOverflow.ellipsis,
-              style:
-                  TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+              style: TextStyle(
+                  fontFamily: displayFace,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16)),
         ),
       ],
     );
@@ -38,19 +40,10 @@ class DropCover extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final wide = box.maxWidth > 620;
-        final photos = Row(
-          children: [
-            for (final file in ['jeltoqsan', 'janaozen', 'qantar'])
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(3),
-                    child: Image.asset('assets/brand/$file.jpg'),
-                  ),
-                ),
-              ),
-          ],
+        final photos = ColoredBox(
+          color: Colors.white,
+          child: BrandImage('assets/brand/jeltoqsan.jpg',
+              height: wide ? 365 : 187, width: double.infinity),
         );
         final title = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,8 +61,9 @@ class DropCover extends StatelessWidget {
               child: Text('86 / 11 / 22',
                   style: TextStyle(
                       color: cream,
-                      fontWeight: FontWeight.w900,
-                      fontSize: wide ? 99 : 48,
+                      fontFamily: displayFace,
+                      fontWeight: FontWeight.w800,
+                      fontSize: wide ? 74 : 37,
                       height: .95,
                       letterSpacing: -1.6)),
             ),
@@ -85,7 +79,7 @@ class DropCover extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(3)),
               ),
-              child: const Text('Смотреть коллекцию'),
+              child: const Text('Смотреть коллекцию ↗'),
             ),
           ],
         );
