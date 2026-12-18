@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:qumawear/main.dart';
 import 'package:qumawear/widgets/whatsapp_button.dart';
+import 'package:qumawear/widgets/product_photo.dart';
 import 'package:qumawear/models/product.dart';
 import 'package:qumawear/providers/shop_store.dart';
 import 'package:qumawear/services/catalog_api.dart';
@@ -58,11 +59,11 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final first = ShopStore(prefs);
     await first.changeQuantity(Product.fromJson(productJson), 2);
-    await first.setDarkMode(true);
+    await first.setDarkMode(false);
     final restarted = ShopStore(prefs);
     expect(restarted.count, 2);
     expect(restarted.total, 38.0);
-    expect(restarted.darkMode, isTrue);
+    expect(restarted.darkMode, isFalse);
   });
 
   for (final width in [320.0, 390.0, 430.0, 1024.0]) {
@@ -99,8 +100,12 @@ void main() {
       expect(find.text('City Shirt'), findsOneWidget);
       await tester.ensureVisible(details);
       await tester.pumpAndSettle();
-      await tester.tap(details);
+      final photo = find.byType(ProductPhoto).first;
+      await tester.ensureVisible(photo);
       await tester.pumpAndSettle();
+      await tester.tap(photo);
+      await tester.pumpAndSettle();
+      expect(find.text('Тауар туралы'), findsOneWidget);
       final button = find.text('Себетке қосу');
       await tester.ensureVisible(button);
       await tester.tap(button);

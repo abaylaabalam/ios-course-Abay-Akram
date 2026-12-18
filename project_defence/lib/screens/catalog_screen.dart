@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -25,10 +26,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
   final infoKey = GlobalKey();
   double catalogOffset = 0;
   final scroll = ScrollController();
+  final searchController = TextEditingController();
+  Timer? searchDelay;
   String query = '';
 
   @override
   void dispose() {
+    searchDelay?.cancel();
+    searchController.dispose();
     scroll.dispose();
     super.dispose();
   }
@@ -66,6 +71,21 @@ class _CatalogScreenState extends State<CatalogScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Instagram: @qumawear')),
     );
+  }
+
+  void searchFor(String value) {
+    searchDelay?.cancel();
+    searchDelay = Timer(const Duration(milliseconds: 250), () {
+      if (mounted) setState(() => query = value);
+    });
+  }
+
+  bool matches(Product item, String search) {
+    const prints = {1086: 'jeltoqsan', 1011: 'janaozen', 1022: 'qantar'};
+    return search.isEmpty ||
+        '${item.title} ${item.description} ${prints[item.id] ?? ''}'
+            .toLowerCase()
+            .contains(search);
   }
 
   String filter = 'all';
@@ -205,8 +225,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
             final items = loaded
                 .where((item) =>
                     (filter == 'all' || item.kind == filter) &&
-                    (search.isEmpty ||
-                        item.title.toLowerCase().contains(search)))
+                    matches(item, search))
                 .toList();
             return RefreshIndicator(
               onRefresh: reload,
@@ -280,9 +299,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           SizedBox(
                             width: wide ? 250 : 188,
                             child: TextField(
-                              onChanged: (value) => setState(() {
-                                query = value;
-                              }),
+                              controller: searchController,
+                              onChanged: searchFor,
                               decoration: const InputDecoration(
                                 hintText: 'Үлгіні іздеу',
                                 isDense: true,
