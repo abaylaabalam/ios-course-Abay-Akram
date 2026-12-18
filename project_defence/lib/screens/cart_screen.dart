@@ -29,10 +29,15 @@ class CartScreen extends StatelessWidget {
                             children: [
                               Row(
                                 children: [
-                                  SizedBox(width: 64, child: ProductPhoto(product: item.product, hero: false)),
+                                  SizedBox(
+                                      width: 64,
+                                      child: ProductPhoto(
+                                          product: item.product, hero: false)),
                                   const SizedBox(width: 12),
                                   Expanded(
-                                    child: Text(item.product.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                                    child: Text(item.product.title,
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold)),
                                   ),
                                 ],
                               ),
@@ -42,13 +47,15 @@ class CartScreen extends StatelessWidget {
                                 children: [
                                   IconButton(
                                     tooltip: 'Убрать одну единицу',
-                                    onPressed: () => update(context, item.product, -1),
+                                    onPressed: () =>
+                                        update(context, item.product, -1),
                                     icon: const Icon(Icons.remove),
                                   ),
                                   Text('${item.quantity}'),
                                   IconButton(
                                     tooltip: 'Добавить одну единицу',
-                                    onPressed: () => update(context, item.product, 1),
+                                    onPressed: () =>
+                                        update(context, item.product, 1),
                                     icon: const Icon(Icons.add),
                                   ),
                                   const SizedBox(width: 12),
@@ -60,7 +67,8 @@ class CartScreen extends StatelessWidget {
                         ),
                       ),
                     const SizedBox(height: 16),
-                    Text('Итого: ${priceLabel(store.total)}', style: Theme.of(context).textTheme.headlineSmall),
+                    Text('Итого: ${priceLabel(store.total)}',
+                        style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),
               ),
@@ -74,7 +82,8 @@ class CartScreen extends StatelessWidget {
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Не удалось сохранить корзину на устройстве')),
+        const SnackBar(
+            content: Text('Не удалось сохранить корзину на устройстве')),
       );
     }
   }

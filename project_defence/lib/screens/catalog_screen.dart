@@ -40,12 +40,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('QUMAWEAR', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.7)),
+        title: const Text('QUMAWEAR',
+            style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.7)),
         actions: [
           IconButton(
             tooltip: dark ? 'Светлая тема' : 'Тёмная тема',
             onPressed: () => context.read<ShopStore>().setDarkMode(!dark),
-            icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+            icon: Icon(
+                dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
           ),
           const CartButton(),
           const SizedBox(width: 8),
@@ -66,9 +68,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   children: [
                     const Icon(Icons.wifi_off, size: 34),
                     const SizedBox(height: 12),
-                    const Text('Не удалось загрузить каталог.', textAlign: TextAlign.center),
+                    const Text('Не удалось загрузить каталог.',
+                        textAlign: TextAlign.center),
                     const SizedBox(height: 12),
-                    FilledButton(onPressed: reload, child: const Text('Повторить')),
+                    FilledButton(
+                        onPressed: reload, child: const Text('Повторить')),
                   ],
                 ),
               ),
@@ -93,11 +97,22 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('DROP 01  /  DAILY WEAR', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1, color: colors.onPrimaryContainer)),
+                            Text('DROP 01  /  DAILY WEAR',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1,
+                                    color: colors.onPrimaryContainer)),
                             const SizedBox(height: 10),
-                            Text('Городской стиль\nна каждый день', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 30, height: 1.02, color: colors.onPrimaryContainer)),
+                            Text('Городской стиль\nна каждый день',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 30,
+                                    height: 1.02,
+                                    color: colors.onPrimaryContainer)),
                             const SizedBox(height: 11),
-                            Text('Учебный каталог · цены в USD', style: TextStyle(color: colors.onPrimaryContainer)),
+                            Text('Учебный каталог · цены в USD',
+                                style: TextStyle(
+                                    color: colors.onPrimaryContainer)),
                           ],
                         ),
                       ),
@@ -109,7 +124,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   sliver: items.isEmpty
                       ? const SliverToBoxAdapter(child: Text('Нет товаров'))
                       : SliverGrid.builder(
-                          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                          gridDelegate:
+                              const SliverGridDelegateWithMaxCrossAxisExtent(
                             maxCrossAxisExtent: 330,
                             mainAxisExtent: 255,
                             mainAxisSpacing: 14,
@@ -124,20 +140,31 @@ class _CatalogScreenState extends State<CatalogScreen> {
                               clipBehavior: Clip.antiAlias,
                               child: InkWell(
                                 onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(builder: (_) => DetailScreen(product: item)),
+                                  MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          DetailScreen(product: item)),
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(8),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
                                     children: [
-                                      Expanded(child: ProductPhoto(product: item)),
+                                      Expanded(
+                                          child: ProductPhoto(product: item)),
                                       const SizedBox(height: 9),
-                                      Text(item.title, maxLines: 2, overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                                      Text(item.title,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.w700)),
                                       const SizedBox(height: 4),
-                                      Text(priceLabel(item.price), maxLines: 1, overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(color: colors.primary, fontWeight: FontWeight.w800)),
+                                      Text(priceLabel(item.price),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                              color: colors.primary,
+                                              fontWeight: FontWeight.w800)),
                                     ],
                                   ),
                                 ),

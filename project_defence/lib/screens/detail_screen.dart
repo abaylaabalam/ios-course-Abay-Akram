@@ -12,7 +12,8 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('О товаре'), actions: const [CartButton()]),
+      appBar:
+          AppBar(title: const Text('О товаре'), actions: const [CartButton()]),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 660),
@@ -21,9 +22,17 @@ class DetailScreen extends StatelessWidget {
             children: [
               ProductPhoto(product: product),
               const SizedBox(height: 18),
-              Text(product.title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900)),
+              Text(product.title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
-              Text(priceLabel(product.price), style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text(priceLabel(product.price),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 14),
               Text(product.description),
               const SizedBox(height: 18),
@@ -38,7 +47,9 @@ class DetailScreen extends StatelessWidget {
                   } catch (_) {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Не удалось сохранить корзину на устройстве')),
+                      const SnackBar(
+                          content: Text(
+                              'Не удалось сохранить корзину на устройстве')),
                     );
                   }
                 },

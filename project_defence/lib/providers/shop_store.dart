@@ -40,7 +40,8 @@ class ShopStore extends ChangeNotifier {
       return;
     }
     notifyListeners();
-    await prefs.setString('cart', jsonEncode(_cart.map((item) => item.toJson()).toList()));
+    await prefs.setString(
+        'cart', jsonEncode(_cart.map((item) => item.toJson()).toList()));
   }
 
   Future<void> setDarkMode(bool value) async {

@@ -18,7 +18,9 @@ const productJson = {
   'thumbnail': 'https://example.invalid/shirt.png',
 };
 
-String body() => jsonEncode({'products': [productJson]});
+String body() => jsonEncode({
+      'products': [productJson]
+    });
 
 void main() {
   test('Integer JSON prices become doubles', () {
@@ -46,7 +48,9 @@ void main() {
       var requests = 0;
       final api = CatalogApi(MockClient((_) async {
         requests++;
-        return requests == 1 ? http.Response('', 503) : http.Response(body(), 200);
+        return requests == 1
+            ? http.Response('', 503)
+            : http.Response(body(), 200);
       }));
       await tester.pumpWidget(
         ChangeNotifierProvider(
