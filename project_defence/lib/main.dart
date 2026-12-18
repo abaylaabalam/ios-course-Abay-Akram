@@ -24,15 +24,17 @@ class QumaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.watch<ShopStore>().darkMode;
-    const seed = Color(0xFF547342);
+    const seed = Color(0xFF945232);
     return MaterialApp(
       title: 'Qumawear',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF8F4ED),
         colorScheme: ColorScheme.fromSeed(seedColor: seed),
         useMaterial3: true,
       ),
       darkTheme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFF171614),
         colorScheme:
             ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark),
         useMaterial3: true,

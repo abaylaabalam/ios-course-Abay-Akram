@@ -5,6 +5,7 @@ import '../providers/shop_store.dart';
 import '../services/catalog_api.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_photo.dart';
+import '../widgets/drop_cover.dart';
 import 'detail_screen.dart';
 
 class CatalogScreen extends StatefulWidget {
@@ -42,8 +43,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('QUMAWEAR',
-            style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.7)),
+        title: const BrandMark(),
         actions: [
           IconButton(
             tooltip: dark ? 'Светлая тема' : 'Тёмная тема',
@@ -86,38 +86,25 @@ class _CatalogScreenState extends State<CatalogScreen> {
             child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
+                const SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  sliver: SliverToBoxAdapter(child: DropCover()),
+                ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
                   sliver: SliverToBoxAdapter(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.primaryContainer,
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(22),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('DROP 01  /  DAILY WEAR',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 1,
-                                    color: colors.onPrimaryContainer)),
-                            const SizedBox(height: 10),
-                            Text('Городской стиль\nна каждый день',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 30,
-                                    height: 1.02,
-                                    color: colors.onPrimaryContainer)),
-                            const SizedBox(height: 11),
-                            Text('Учебный каталог · цены в USD',
-                                style: TextStyle(
-                                    color: colors.onPrimaryContainer)),
-                          ],
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: Text('Коллекция',
+                              style: TextStyle(
+                                  fontSize: 25, fontWeight: FontWeight.w900)),
                         ),
-                      ),
+                        Text(items.length.toString().padLeft(2, '0'),
+                            style: TextStyle(
+                                color: colors.primary,
+                                fontWeight: FontWeight.w800)),
+                      ],
                     ),
                   ),
                 ),
@@ -129,7 +116,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           gridDelegate:
                               const SliverGridDelegateWithMaxCrossAxisExtent(
                             maxCrossAxisExtent: 330,
-                            mainAxisExtent: 255,
+                            mainAxisExtent: 280,
                             mainAxisSpacing: 14,
                             crossAxisSpacing: 12,
                           ),
@@ -138,7 +125,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             final item = items[index];
                             return Material(
                               color: colors.surfaceContainerLow,
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(5),
                               clipBehavior: Clip.antiAlias,
                               child: InkWell(
                                 onTap: () => Navigator.of(context).push(
@@ -153,7 +140,36 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                         CrossAxisAlignment.stretch,
                                     children: [
                                       Expanded(
-                                          child: ProductPhoto(product: item)),
+                                        child: Stack(
+                                          fit: StackFit.expand,
+                                          children: [
+                                            ProductPhoto(product: item),
+                                            Positioned(
+                                              top: 7,
+                                              left: 7,
+                                              child: DecoratedBox(
+                                                decoration: const BoxDecoration(
+                                                    color: Color(0xFF20201D)),
+                                                child: Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 7,
+                                                      vertical: 4),
+                                                  child: Text(
+                                                      (index + 1)
+                                                          .toString()
+                                                          .padLeft(2, '0'),
+                                                      style: const TextStyle(
+                                                          fontSize: 10,
+                                                          color: Colors.white,
+                                                          fontWeight:
+                                                              FontWeight.w700)),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                       const SizedBox(height: 9),
                                       Text(item.title,
                                           maxLines: 2,
@@ -161,7 +177,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                           style: const TextStyle(
                                               fontWeight: FontWeight.w700)),
                                       const SizedBox(height: 4),
-                                      Text(priceLabel(item.price),
+                                      Text(
+                                          priceLabel(item.price,
+                                              currency: item.currency),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
@@ -174,6 +192,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             );
                           },
                         ),
+                ),
+                const SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Divider(),
+                        SizedBox(height: 7),
+                        Text('QUMAWEAR   /   DROP AUGUSTOS',
+                            style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.3)),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
