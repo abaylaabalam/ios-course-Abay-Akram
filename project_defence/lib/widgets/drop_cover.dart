@@ -8,25 +8,18 @@ class BrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return const Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const ColoredBox(
-          color: Color(0xFFF4E8D0),
-          child: Padding(
-            padding: EdgeInsets.all(4),
-            child:
-                BrandImage('assets/brand/quma-logo.png', height: 29, width: 29),
-          ),
-        ),
-        const SizedBox(width: 9),
-        const Flexible(
+        BrandImage('assets/brand/quma-logo-white.png', height: 32, width: 32),
+        SizedBox(width: 10),
+        Flexible(
           child: Text('QUMAWEAR',
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   fontFamily: displayFace,
                   fontWeight: FontWeight.w800,
-                  fontSize: 16)),
+                  fontSize: 17)),
         ),
       ],
     );
@@ -39,72 +32,75 @@ class DropCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cream = Color(0xFFF5E9C9);
-    const dark = Color(0xFF151414);
     return LayoutBuilder(
       builder: (context, box) {
-        final wide = box.maxWidth > 620;
-        final photos = ColoredBox(
-          color: Colors.white,
-          child: BrandImage('assets/brand/archive/DB6kdQENxu5.jpg',
-              fit: BoxFit.cover,
-              height: wide ? 365 : 187,
-              width: double.infinity),
-        );
-        final title = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('QUMAWEAR   /   01-ТОПТАМА',
-                style: TextStyle(
-                    color: cream,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 2,
-                    fontSize: 10)),
-            const SizedBox(height: 24),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text('86 / 11 / 22',
-                  style: TextStyle(
-                      color: cream,
-                      fontFamily: displayFace,
-                      fontWeight: FontWeight.w800,
-                      fontSize: wide ? 74 : 37,
-                      height: .95,
-                      letterSpacing: -1.6)),
-            ),
-            const SizedBox(height: 16),
-            const Text('Әр санның өз тарихы бар.',
-                style: TextStyle(color: cream, fontSize: 13)),
-            const SizedBox(height: 17),
-            FilledButton(
-              onPressed: openCatalog,
-              style: FilledButton.styleFrom(
-                backgroundColor: cream,
-                foregroundColor: dark,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(3)),
-              ),
-              child: const Text('Топтаманы көру ↗'),
-            ),
-          ],
-        );
-        return DecoratedBox(
-          decoration: BoxDecoration(
-              color: dark, borderRadius: BorderRadius.circular(6)),
+        final wide = box.maxWidth > 665;
+        final panel = ColoredBox(
+          color: const Color(0xFF101010),
           child: Padding(
-            padding: EdgeInsets.all(wide ? 40 : 18),
-            child: wide
-                ? Row(children: [
-                    Expanded(child: title),
-                    const SizedBox(width: 18),
-                    Expanded(child: photos)
-                  ])
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [title, const SizedBox(height: 16), photos]),
+            padding: EdgeInsets.fromLTRB(
+                wide ? 48 : 20, wide ? 44 : 27, wide ? 30 : 20, wide ? 42 : 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('QUMAWEAR   /   01-ТОПТАМА',
+                    style: TextStyle(
+                        color: Color(0xFFBEBEBE),
+                        letterSpacing: 1.7,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 18),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text('86 / 11 / 22',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontFamily: displayFace,
+                        fontWeight: FontWeight.w800,
+                        fontSize: wide ? 72 : 43,
+                        height: 1.09,
+                      )),
+                ),
+                const SizedBox(height: 13),
+                const Text('Әр санның өз тарихы бар.',
+                    style: TextStyle(color: Colors.white, fontSize: 15)),
+                const SizedBox(height: 25),
+                FilledButton(
+                  onPressed: openCatalog,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    minimumSize: const Size(181, 47),
+                  ),
+                  child: const Text('Топтаманы көру ↗'),
+                ),
+              ],
+            ),
           ),
         );
+        final picture = ColoredBox(
+          color: Colors.white,
+          child: BrandImage('assets/brand/jeltoqsan.jpg',
+              fit: BoxFit.contain,
+              width: double.infinity,
+              height: wide ? 428 : 213),
+        );
+        return wide
+            ? ColoredBox(
+                color: const Color(0xFF101010),
+                child: Row(
+                  children: [
+                    Expanded(flex: 6, child: panel),
+                    Expanded(flex: 5, child: picture)
+                  ],
+                ),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [panel, picture]);
       },
     );
   }

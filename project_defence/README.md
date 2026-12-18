@@ -1,6 +1,6 @@
 # Qumawear
 
-Flutter storefront for a university defense. The brand collection uses Qumawear’s own public Instagram photos. The web app reads a JSON endpoint; the iOS app can use the same cloud endpoint with `--dart-define=QUMA_CATALOG_URL=https://.../catalog.json`. Without that flag, iOS reads a bundled snapshot. Listed prices come from the earlier class prototype, not verified current offers. There is no real checkout.
+Flutter storefront for a university defense. The brand collection uses Qumawear’s own public Instagram photos. The web app reads a JSON endpoint; the iOS app can use the same cloud endpoint with `--dart-define=QUMA_CATALOG_URL=https://.../catalog.json`. Without that flag, iOS reads a bundled snapshot. Prices are confirmed off-site in WhatsApp. The app does not charge or send orders automatically.
 
 ## Run on the Mac
 

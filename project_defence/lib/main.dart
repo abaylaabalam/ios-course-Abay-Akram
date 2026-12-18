@@ -25,26 +25,59 @@ class QumaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.watch<ShopStore>().darkMode;
-    const seed = Color(0xFF8C2828);
     return MaterialApp(
       title: 'Qumawear',
       locale: const Locale('kk'),
       supportedLocales: const [Locale('kk')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF8F4ED),
-        colorScheme: ColorScheme.fromSeed(seedColor: seed),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFF171614),
-        colorScheme:
-            ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark),
-        useMaterial3: true,
-      ),
+      theme: shopTheme(Brightness.light),
+      darkTheme: shopTheme(Brightness.dark),
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
       home: CatalogScreen(api: api),
     );
   }
+}
+
+ThemeData shopTheme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final neutral = ColorScheme.fromSeed(
+    seedColor: const Color(0xFF303030),
+    brightness: brightness,
+    dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
+  ).copyWith(
+    surface: dark ? const Color(0xFF141414) : Colors.white,
+    onSurface: dark ? Colors.white : const Color(0xFF141414),
+    primary: dark ? Colors.white : const Color(0xFF141414),
+    onPrimary: dark ? const Color(0xFF141414) : Colors.white,
+    surfaceContainerLow:
+        dark ? const Color(0xFF202020) : const Color(0xFFF4F4F4),
+    surfaceContainer: dark ? const Color(0xFF222222) : const Color(0xFFF3F3F3),
+    secondaryContainer:
+        dark ? const Color(0xFF343434) : const Color(0xFFE8E8E8),
+    onSecondaryContainer: dark ? Colors.white : Colors.black,
+    outline: dark ? const Color(0xFF737373) : const Color(0xFF858585),
+  );
+  const corners = RoundedRectangleBorder();
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: neutral,
+    scaffoldBackgroundColor: neutral.surface,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF101010),
+      foregroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(shape: corners),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(shape: corners),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(shape: corners),
+    ),
+  );
 }

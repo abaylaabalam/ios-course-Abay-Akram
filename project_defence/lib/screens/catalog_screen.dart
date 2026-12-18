@@ -7,7 +7,6 @@ import '../widgets/cart_button.dart';
 import '../widgets/lookbook_entry.dart';
 import '../widgets/drop_cover.dart';
 import 'detail_screen.dart';
-import '../widgets/brand_image.dart';
 import '../widgets/whatsapp_button.dart';
 
 class CatalogScreen extends StatefulWidget {
@@ -94,7 +93,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  padding: EdgeInsets.zero,
                   sliver: SliverToBoxAdapter(
                     child: DropCover(openCatalog: () {
                       final target = catalogKey.currentContext;
@@ -192,8 +191,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         Text('JELTOQSAN   /   JANAOZEN   /   QANTAR',
                             style: TextStyle(fontSize: 10, letterSpacing: .7)),
                         SizedBox(height: 12),
-                        BrandImage('assets/brand/archive/DChFdV8xWGB.jpg',
-                            height: 135, width: 300, fit: BoxFit.contain),
                         SizedBox(height: 10),
                         WhatsAppButton(),
                         SizedBox(height: 12),
