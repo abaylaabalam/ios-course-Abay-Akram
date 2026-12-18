@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -23,6 +24,21 @@ String body() => jsonEncode({
     });
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('All twenty sale listings have bundled images', () async {
+    final api = CatalogApi(MockClient((_) async => http.Response('', 500)));
+    final catalog = await api.fetchProducts();
+    expect(catalog.length, 20);
+    expect(catalog.where((item) => item.kind == 'shirt').length, 19);
+    expect(catalog.where((item) => item.kind == 'stickers').length, 1);
+    expect(catalog.every((item) => item.priceOnRequest), isTrue);
+    for (final item in catalog) {
+      expect((await rootBundle.load(item.imageAsset!)).lengthInBytes,
+          greaterThan(0));
+    }
+  });
+
   test('Integer JSON prices become doubles', () {
     expect(Product.fromJson(productJson).price, isA<double>());
     expect(priceLabel(12990, currency: 'KZT'), '12 990 ₸');
@@ -60,11 +76,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Повторить'), findsOneWidget);
-      await tester.tap(find.text('Повторить'));
+      expect(find.text('Қайта көру'), findsOneWidget);
+      await tester.tap(find.text('Қайта көру'));
       await tester.pumpAndSettle();
       expect(find.text('City Shirt'), findsOneWidget);
-      final details = find.text('Открыть ↗');
+      final details = find.text('Үлгіні көру ↗');
       if (width > 600) {
         await tester.drag(find.byType(CustomScrollView), const Offset(0, -330));
         await tester.pumpAndSettle();
@@ -73,16 +89,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(details);
       await tester.pumpAndSettle();
-      final button = find.text('В корзину');
+      final button = find.text('Себетке қосу');
       await tester.ensureVisible(button);
       await tester.tap(button);
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Корзина'));
+      await tester.tap(find.byTooltip('Себет'));
       await tester.pumpAndSettle();
-      expect(find.text('Корзина (1)'), findsOneWidget);
-      await tester.tap(find.byTooltip('Добавить одну единицу'));
+      expect(find.text('Себет (1)'), findsOneWidget);
+      await tester.tap(find.byTooltip('Біреуін қосу'));
       await tester.pumpAndSettle();
-      expect(find.text('Корзина (2)'), findsOneWidget);
+      expect(find.text('Себет (2)'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

@@ -19,7 +19,7 @@ class ShopStore extends ChangeNotifier {
     }
   }
 
-  static const cartKey = 'brandCart';
+  static const cartKey = 'brandCartKk';
   final SharedPreferences prefs;
   bool darkMode;
   final List<CartItem> _cart = [];

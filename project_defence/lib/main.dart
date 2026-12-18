@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,9 +25,12 @@ class QumaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.watch<ShopStore>().darkMode;
-    const seed = Color(0xFF945232);
+    const seed = Color(0xFF8C2828);
     return MaterialApp(
       title: 'Qumawear',
+      locale: const Locale('kk'),
+      supportedLocales: const [Locale('kk')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: const Color(0xFFF8F4ED),

@@ -29,7 +29,7 @@ class LookbookEntry extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$number  /  COLLECTION 01',
+                Text('$number  /  ТОПТАМА',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -41,13 +41,14 @@ class LookbookEntry extends StatelessWidget {
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                        fontFamily: displayFace,
+                        fontFamily: item.currency == 'KZT' ? null : displayFace,
                         fontWeight: FontWeight.w800,
                         fontSize: wide ? 29 : 13)),
                 const SizedBox(height: 6),
-                Text(priceLabel(item.price, currency: item.currency)),
+                Text(item.displayPrice),
                 const SizedBox(height: 7),
-                TextButton(onPressed: onOpen, child: const Text('Открыть ↗')),
+                TextButton(
+                    onPressed: onOpen, child: const Text('Үлгіні көру ↗')),
               ],
             ),
           );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/product.dart';
+import '../widgets/whatsapp_button.dart';
 import '../providers/shop_store.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_photo.dart';
@@ -12,8 +13,8 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:
-          AppBar(title: const Text('О товаре'), actions: const [CartButton()]),
+      appBar: AppBar(
+          title: const Text('Тауар туралы'), actions: const [CartButton()]),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(18, 6, 18, 12),
         child: Center(
@@ -26,19 +27,17 @@ class DetailScreen extends StatelessWidget {
                   await context.read<ShopStore>().changeQuantity(product, 1);
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Добавлено в корзину')),
+                    const SnackBar(content: Text('Себетке қосылды')),
                   );
                 } catch (_) {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content:
-                            Text('Не удалось сохранить корзину на устройстве')),
+                    const SnackBar(content: Text('Себетті сақтай алмадық.')),
                   );
                 }
               },
               icon: const Icon(Icons.add_shopping_cart),
-              label: const Text('В корзину'),
+              label: const Text('Себетке қосу'),
             ),
           ),
         ),
@@ -57,13 +56,21 @@ class DetailScreen extends StatelessWidget {
                       .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
-              Text(priceLabel(product.price, currency: product.currency),
+              Text(product.displayPrice,
                   style: Theme.of(context)
                       .textTheme
                       .titleLarge
                       ?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 14),
               Text(product.description),
+              if (product.priceOnRequest) ...[
+                const SizedBox(height: 12),
+                Text(product.kind == 'stickers'
+                    ? 'Бағасын WhatsApp арқылы біле аласың.'
+                    : 'Бағасы мен өлшемін WhatsApp арқылы біле аласың.'),
+                const SizedBox(height: 8),
+                const WhatsAppButton(),
+              ],
             ],
           ),
         ),

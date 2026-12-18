@@ -10,7 +10,7 @@ class CartButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final count = context.watch<ShopStore>().count;
     return IconButton(
-      tooltip: 'Корзина',
+      tooltip: 'Себет',
       onPressed: () => Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const CartScreen()),
       ),

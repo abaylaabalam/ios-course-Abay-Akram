@@ -7,7 +7,8 @@ import '../widgets/cart_button.dart';
 import '../widgets/lookbook_entry.dart';
 import '../widgets/drop_cover.dart';
 import 'detail_screen.dart';
-import 'archive_screen.dart';
+import '../widgets/brand_image.dart';
+import '../widgets/whatsapp_button.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key, required this.api});
@@ -20,6 +21,7 @@ class CatalogScreen extends StatefulWidget {
 class _CatalogScreenState extends State<CatalogScreen> {
   late Future<List<Product>> products;
   final catalogKey = GlobalKey();
+  String filter = 'all';
 
   @override
   void initState() {
@@ -48,17 +50,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
         title: const BrandMark(),
         actions: [
           IconButton(
-            tooltip: dark ? 'Светлая тема' : 'Тёмная тема',
+            tooltip: dark ? 'Жарық көрініске ауысу' : 'Қараңғы көрініске ауысу',
             onPressed: () => context.read<ShopStore>().setDarkMode(!dark),
             icon: Icon(
                 dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
-          ),
-          IconButton(
-            tooltip: 'Архив',
-            icon: const Icon(Icons.photo_library_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ArchiveScreen()),
-            ),
           ),
           const CartButton(),
           const SizedBox(width: 8),
@@ -79,17 +74,20 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   children: [
                     const Icon(Icons.wifi_off, size: 34),
                     const SizedBox(height: 12),
-                    const Text('Не удалось загрузить каталог.',
+                    const Text('Топтаманы аша алмадық. Қайта көрейік пе?',
                         textAlign: TextAlign.center),
                     const SizedBox(height: 12),
                     FilledButton(
-                        onPressed: reload, child: const Text('Повторить')),
+                        onPressed: reload, child: const Text('Қайта көру')),
                   ],
                 ),
               ),
             );
           }
-          final items = snapshot.data ?? [];
+          final loaded = snapshot.data ?? [];
+          final items = filter == 'all'
+              ? loaded
+              : loaded.where((item) => item.kind == filter).toList();
           return RefreshIndicator(
             onRefresh: reload,
             child: CustomScrollView(
@@ -114,7 +112,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       key: catalogKey,
                       children: [
                         const Expanded(
-                          child: Text('Коллекция',
+                          child: Text('Барлық үлгі',
                               style: TextStyle(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w800,
@@ -129,9 +127,32 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   ),
                 ),
                 SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 7),
+                  sliver: SliverToBoxAdapter(
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final group in const {
+                          'all': 'Бәрі',
+                          'shirt': 'Жейделер',
+                          'stickers': 'Жапсырмалар',
+                        }.entries)
+                          ChoiceChip(
+                            label: Text(group.value),
+                            selected: filter == group.key,
+                            onSelected: (_) => setState(() {
+                              filter = group.key;
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                   sliver: items.isEmpty
-                      ? const SliverToBoxAdapter(child: Text('Нет товаров'))
+                      ? const SliverToBoxAdapter(
+                          child: Text('Ештеңе табылмады.'))
                       : SliverList.separated(
                           itemCount: items.length,
                           separatorBuilder: (_, __) =>
@@ -170,6 +191,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         SizedBox(height: 5),
                         Text('JELTOQSAN   /   JANAOZEN   /   QANTAR',
                             style: TextStyle(fontSize: 10, letterSpacing: .7)),
+                        SizedBox(height: 12),
+                        BrandImage('assets/brand/archive/DChFdV8xWGB.jpg',
+                            height: 135, width: 300, fit: BoxFit.contain),
+                        SizedBox(height: 10),
+                        WhatsAppButton(),
                         SizedBox(height: 12),
                         Text('QUMAWEAR   /   86 · 11 · 22',
                             style: TextStyle(
