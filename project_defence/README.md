@@ -37,7 +37,7 @@ Upload the contents of `build/web` to a static hosting service if you want a dem
 1. **0:00–0:45:** Open the catalog. In the browser or when using the cloud catalog flag, explain that the products come from the HTTP JSON endpoint. Tap a product and show the Hero transition.
 2. **0:45–1:35:** Add it to the cart. Open the cart, change the quantity, then return to the catalog to show the badge updates on another screen.
 3. **1:35–2:20:** Switch to dark mode, completely quit the app, reopen it and show that both the theme and cart stay. Test this on the simulator before the defense.
-4. **2:20–3:00:** Point to `context.watch` in `cart_button.dart`, `context.read` in `detail_screen.dart`, and `Product.fromJson` in the model. For the retry flow: turn network off, pull to refresh, then reconnect and tap «Повторить».
+4. **2:20–3:00:** Point to `context.watch` in `cart_button.dart`, `context.read` in `detail_screen.dart`, and `Product.fromJson` in the model. For the retry flow: turn network off, pull to refresh, then reconnect and tap «Қайта көру».
 
 **Why watch and read?** Watch rebuilds the widget when the store changes. Read gets the store once for the button action.
 

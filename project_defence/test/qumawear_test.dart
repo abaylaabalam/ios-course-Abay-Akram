@@ -101,7 +101,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(details);
       await tester.pumpAndSettle();
-      final button = find.text('Сатып алу');
+      final button = find.text('Себетке қосу');
       await tester.ensureVisible(button);
       await tester.tap(button);
       await tester.pumpAndSettle();
@@ -111,6 +111,8 @@ void main() {
       await tester.tap(find.byTooltip('Біреуін қосу'));
       await tester.pumpAndSettle();
       expect(find.text('Себет (2)'), findsOneWidget);
+      expect(find.text('WhatsApp арқылы тапсырыс беру'), findsOneWidget);
+      expect(find.textContaining('City Shirt × 2'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

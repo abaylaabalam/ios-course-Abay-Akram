@@ -30,7 +30,7 @@ class DetailScreen extends StatelessWidget {
   Widget buy(BuildContext context) => FilledButton.icon(
         onPressed: () => add(context),
         icon: const Icon(Icons.add_shopping_cart),
-        label: const Text('Сатып алу'),
+        label: const Text('Себетке қосу'),
         style: FilledButton.styleFrom(
             minimumSize: const Size(180, 45),
             backgroundColor: campaignOrange,
@@ -50,8 +50,14 @@ class DetailScreen extends StatelessWidget {
                   fontSize: wide ? 36 : 24,
                   fontWeight: FontWeight.w900)),
           const SizedBox(height: 12),
-          Text(product.displayPrice,
-              style: Theme.of(context).textTheme.titleLarge),
+          if (product.priceOnRequest)
+            WhatsAppButton(
+              label: 'Бағасын сұрау',
+              message: priceQuestion(product.title),
+            )
+          else
+            Text(product.displayPrice,
+                style: Theme.of(context).textTheme.titleLarge),
           if (wide) ...[const SizedBox(height: 17), buy(context)],
           const SizedBox(height: 20),
           Text(product.description),
@@ -60,8 +66,6 @@ class DetailScreen extends StatelessWidget {
             Text(product.kind == 'stickers'
                 ? 'Бағасын WhatsApp арқылы біле аласың.'
                 : 'Бағасы мен өлшемін WhatsApp арқылы біле аласың.'),
-            const SizedBox(height: 8),
-            const WhatsAppButton(),
           ],
         ],
       );

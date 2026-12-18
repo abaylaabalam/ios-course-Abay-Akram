@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/product.dart';
 import '../widgets/whatsapp_button.dart';
-import 'package:flutter/services.dart';
 import '../providers/shop_store.dart';
 import '../widgets/product_photo.dart';
 
@@ -84,19 +83,19 @@ class CartScreen extends StatelessWidget {
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                     const SizedBox(height: 12),
+                    SelectableText(orderText),
+                    const SizedBox(height: 8),
                     OutlinedButton(
-                      onPressed: () async {
-                        await Clipboard.setData(ClipboardData(text: orderText));
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('Тапсырыс тізімі көшірілді.')),
-                        );
-                      },
+                      onPressed: () => copyQumaText(context, orderText,
+                          success: 'Көшірілді. Енді WhatsApp-қа қоюға болады.'),
                       child: const Text('Тапсырыс тізімін көшіру'),
                     ),
                     const SizedBox(height: 8),
-                    WhatsAppButton(filled: true, message: orderText),
+                    WhatsAppButton(
+                      filled: true,
+                      label: 'WhatsApp арқылы тапсырыс беру',
+                      message: orderText,
+                    ),
                   ],
                 ),
               ),

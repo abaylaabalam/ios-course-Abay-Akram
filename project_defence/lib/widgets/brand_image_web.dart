@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:web/web.dart' as web;
 
 Widget brandAsset(String path, double? width, double? height, BoxFit fit) {
@@ -8,6 +9,7 @@ Widget brandAsset(String path, double? width, double? height, BoxFit fit) {
     child: HtmlElementView.fromTagName(
       key: ValueKey(path),
       tagName: 'img',
+      hitTestBehavior: PlatformViewHitTestBehavior.transparent,
       onElementCreated: (element) {
         final img = element as web.HTMLImageElement;
         img.alt = '';
