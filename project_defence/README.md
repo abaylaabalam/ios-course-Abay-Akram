@@ -27,7 +27,8 @@ For an iPhone build that opens without the terminal, use `flutter run --release 
 - `screens/` has the catalog, product page, and cart. Navigator opens the pages.
 - `widgets/` has the shared buttons and the photo gallery.
 - `providers/shop_store.dart` updates the cart count and saves the cart and theme.
-- `services/catalog_api.dart` loads the [catalog](web/catalog.json) over HTTPS. If it fails, you can try again.
+- `services/catalog_api.dart` loads products from the [catalog API](https://qumawear-catalog.sabaq-claude.workers.dev/products). If it fails, you can try again.
+- [`api/worker.mjs`](api/worker.mjs) is the Cloudflare code for `GET /products`. It reads the product list in [`web/catalog.json`](web/catalog.json).
 
 T-shirts cost ₸14,990. The sticker pack costs ₸1,500. The cart opens a message in WhatsApp. It does not send the message or take payment.
 
